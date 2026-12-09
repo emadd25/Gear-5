@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gear 5 — Redirecting</title>
+    <script>
+      (function () {
+        var l = window.location;
+        var base = l.pathname.split('/').slice(0, l.hostname.endsWith('.github.io') ? 2 : 1).join('/');
+        var rest = l.pathname.slice(base.length) || '/';
+        if (!rest.startsWith('/')) rest = '/' + rest;
+        l.replace(l.origin + base + '/#' + rest + l.search);
+      })();
+    </script>
+  </head>
+  <body style="background:#101010;color:#F5F3ED;font-family:sans-serif;padding:2rem;">
+    <p>Redirecting to Gear 5...</p>
+  </body>
+</html>

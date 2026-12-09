@@ -6,6 +6,12 @@ import { MediaFrame } from '../../components/ui/MediaFrame';
 import { useToast } from '../../components/ui/ToastProvider';
 import { useSiteData } from '../../context/SiteDataContext';
 import {
+  HERO_CAMPAIGN_IMAGE,
+  WORK_COSMETICS_IMAGE,
+  WORK_HAIRCARE_IMAGE,
+  WORK_SKINCARE_IMAGE,
+} from '../../data/defaultContent';
+import {
   createPortfolioItem,
   deletePortfolioItem,
   fetchAllPortfolioAdmin,
@@ -18,19 +24,19 @@ import type { PortfolioItem, PortfolioStatus } from '../../types/gear5';
 const IMAGE_PRESETS = [
   {
     label: 'Skincare Editorial Concept',
-    url: '/src/assets/images/work_skincare_concept_1796830814621.jpg',
+    url: WORK_SKINCARE_IMAGE,
   },
   {
     label: 'Cosmetics Editorial Concept',
-    url: '/src/assets/images/work_cosmetics_concept_1796830815356.jpg',
+    url: WORK_COSMETICS_IMAGE,
   },
   {
     label: 'Haircare Editorial Concept',
-    url: '/src/assets/images/work_haircare_concept_1796830815583.jpg',
+    url: WORK_HAIRCARE_IMAGE,
   },
   {
     label: 'Hero Beauty Campaign',
-    url: '/src/assets/images/hero_beauty_campaign_1796830815165.jpg',
+    url: HERO_CAMPAIGN_IMAGE,
   },
 ];
 

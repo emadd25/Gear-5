@@ -1,7 +1,15 @@
 import type { AgencySettings, PortfolioItem, ServiceItem, SiteContent } from '../types/gear5';
+import heroBeautyCampaignImg from '../assets/images/hero_beauty_campaign_1796830815165.jpg';
+import aboutCreativeAtelierImg from '../assets/images/about_creative_atelier_1796830817394.jpg';
+import workSkincareConceptImg from '../assets/images/work_skincare_concept_1796830814621.jpg';
+import workCosmeticsConceptImg from '../assets/images/work_cosmetics_concept_1796830815356.jpg';
+import workHaircareConceptImg from '../assets/images/work_haircare_concept_1796830815583.jpg';
 
-export const HERO_CAMPAIGN_IMAGE = '/src/assets/images/hero_beauty_campaign_1796830815165.jpg';
-export const ABOUT_STUDIO_IMAGE = '/src/assets/images/about_creative_atelier_1796830817394.jpg';
+export const HERO_CAMPAIGN_IMAGE = heroBeautyCampaignImg;
+export const ABOUT_STUDIO_IMAGE = aboutCreativeAtelierImg;
+export const WORK_SKINCARE_IMAGE = workSkincareConceptImg;
+export const WORK_COSMETICS_IMAGE = workCosmeticsConceptImg;
+export const WORK_HAIRCARE_IMAGE = workHaircareConceptImg;
 
 export const DEFAULT_SITE_CONTENT: SiteContent = {
   heroHeadline: 'Your Next Growth Phase Starts With Better Creative.',
@@ -180,7 +188,7 @@ export const DEFAULT_PORTFOLIO: PortfolioItem[] = [
     servicesProvided: ['Creative Strategy', 'Video Scripts', 'Static Ads'],
     verifiedResults: 'Demonstration Concept — No live client metrics claimed.',
     isDemonstration: true,
-    featuredImage: '/src/assets/images/work_skincare_concept_1796830814621.jpg',
+    featuredImage: workSkincareConceptImg,
     status: 'Published',
     sortOrder: 1,
   },
@@ -196,7 +204,7 @@ export const DEFAULT_PORTFOLIO: PortfolioItem[] = [
     servicesProvided: ['UGC Scripts', 'Static Ads'],
     verifiedResults: 'Demonstration Concept — No live client metrics claimed.',
     isDemonstration: true,
-    featuredImage: '/src/assets/images/work_cosmetics_concept_1796830815356.jpg',
+    featuredImage: workCosmeticsConceptImg,
     status: 'Published',
     sortOrder: 2,
   },
@@ -212,7 +220,7 @@ export const DEFAULT_PORTFOLIO: PortfolioItem[] = [
     servicesProvided: ['Creative Strategy', 'UGC Scripts', 'Ongoing Creative Strategy Retainers'],
     verifiedResults: 'Demonstration Concept — No live client metrics claimed.',
     isDemonstration: true,
-    featuredImage: '/src/assets/images/work_haircare_concept_1796830815583.jpg',
+    featuredImage: workHaircareConceptImg,
     status: 'Published',
     sortOrder: 3,
   },

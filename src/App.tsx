@@ -4,7 +4,7 @@
  */
 
 import { useEffect } from 'react';
-import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { HashRouter, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { AdminGate } from './components/admin/AdminGate';
 import { ErrorBoundary } from './components/ui/ErrorBoundary';
 import { ToastProvider } from './components/ui/ToastProvider';
@@ -26,8 +26,20 @@ import { ServicesPage } from './pages/public/ServicesPage';
 import { WorkDetailPage } from './pages/public/WorkDetailPage';
 import { WorkPage } from './pages/public/WorkPage';
 
+const KNOWN_DIRECT_ROUTES = ['/admin', '/services', '/about', '/work', '/contact', '/privacy', '/terms'];
+
 function ScrollToTop() {
   const { pathname } = useLocation();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    // Support direct root-domain deep links like /admin or /services when loaded without #
+    const rawPath = window.location.pathname;
+    if (!window.location.hash && KNOWN_DIRECT_ROUTES.some((r) => rawPath === r || rawPath.startsWith(`${r}/`))) {
+      navigate(`${rawPath}${window.location.search}`, { replace: true });
+    }
+  }, [navigate]);
+
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
@@ -40,7 +52,7 @@ export default function App() {
       <ToastProvider>
         <AuthProvider>
           <SiteDataProvider>
-            <BrowserRouter>
+            <HashRouter>
               <ScrollToTop />
               <Routes>
                 {/* Public Website */}
@@ -123,7 +135,7 @@ export default function App() {
                 {/* Catch-all fallback */}
                 <Route path="*" element={<Navigate to="/" replace />} />
               </Routes>
-            </BrowserRouter>
+            </HashRouter>
           </SiteDataProvider>
         </AuthProvider>
       </ToastProvider>
