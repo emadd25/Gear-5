@@ -1,0 +1,588 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net: default deny everything
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // -------------------------------------------------------------------------
+    // Global Hardened Primitives
+    // -------------------------------------------------------------------------
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isBootstrappedOwner() {
+      return isVerifiedUser() && request.auth.token.email == 'emadkhanzad@gmail.com';
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
+        isBootstrappedOwner()
+      );
+    }
+
+    function isValidEmail(val) {
+      return val is string && val.size() >= 5 && val.size() <= 254 && val.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$');
+    }
+
+    function isValidCurrency(val) {
+      return val in ['USD', 'EUR', 'GBP', 'AUD', 'CAD'];
+    }
+
+    // -------------------------------------------------------------------------
+    // Entity Validation Blueprints
+    // -------------------------------------------------------------------------
+    function isValidAdmin(data) {
+      return data.keys().hasAll(['uid', 'email', 'name', 'role', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['uid', 'email', 'name', 'role', 'createdAt', 'updatedAt']) &&
+        isValidId(data.uid) &&
+        isValidEmail(data.email) &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 120 &&
+        data.role in ['owner', 'admin'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidPublicLeadCreate(data) {
+      return data.keys().hasAll([
+          'name', 'email', 'brand', 'website', 'requestedService',
+          'message', 'status', 'internalNotes', 'discoveryCallBooked',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'name', 'email', 'brand', 'website', 'adSpend', 'requestedService',
+          'message', 'status', 'internalNotes', 'followUpDate',
+          'discoveryCallBooked', 'source', 'createdAt', 'updatedAt'
+        ]) &&
+        data.name is string && data.name.size() >= 2 && data.name.size() <= 120 &&
+        isValidEmail(data.email) &&
+        data.brand is string && data.brand.size() >= 1 && data.brand.size() <= 120 &&
+        data.website is string && data.website.size() >= 3 && data.website.size() <= 300 &&
+        (!('adSpend' in data) || (data.adSpend is string && data.adSpend.size() <= 80)) &&
+        data.requestedService is string && data.requestedService.size() >= 2 && data.requestedService.size() <= 120 &&
+        data.message is string && data.message.size() <= 4000 &&
+        data.status == 'New' &&
+        data.internalNotes == '' &&
+        (!('followUpDate' in data) || (data.followUpDate is string && data.followUpDate == '')) &&
+        data.discoveryCallBooked == false &&
+        (!('source' in data) || (data.source is string && data.source.size() <= 60)) &&
+        data.createdAt == request.time &&
+        data.updatedAt == request.time;
+    }
+
+    function isValidLeadAdmin(data) {
+      return data.keys().hasAll([
+          'name', 'email', 'brand', 'website', 'requestedService',
+          'message', 'status', 'internalNotes', 'discoveryCallBooked',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'name', 'email', 'brand', 'website', 'adSpend', 'requestedService',
+          'message', 'status', 'internalNotes', 'followUpDate',
+          'discoveryCallBooked', 'source', 'createdAt', 'updatedAt'
+        ]) &&
+        data.name is string && data.name.size() >= 2 && data.name.size() <= 120 &&
+        isValidEmail(data.email) &&
+        data.brand is string && data.brand.size() >= 1 && data.brand.size() <= 120 &&
+        data.website is string && data.website.size() >= 3 && data.website.size() <= 300 &&
+        (!('adSpend' in data) || (data.adSpend is string && data.adSpend.size() <= 80)) &&
+        data.requestedService is string && data.requestedService.size() >= 2 && data.requestedService.size() <= 120 &&
+        data.message is string && data.message.size() <= 4000 &&
+        data.status in ['New', 'Contacted', 'Qualified', 'Discovery Call Booked', 'Proposal Sent', 'Won', 'Lost'] &&
+        data.internalNotes is string && data.internalNotes.size() <= 5000 &&
+        (!('followUpDate' in data) || (data.followUpDate is string && data.followUpDate.size() <= 40)) &&
+        data.discoveryCallBooked is bool &&
+        (!('source' in data) || (data.source is string && data.source.size() <= 60)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidClient(data) {
+      return data.keys().hasAll([
+          'contactPerson', 'businessEmail', 'companyName', 'status',
+          'monthlyRetainerCents', 'currency', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'contactPerson', 'businessEmail', 'companyName', 'website',
+          'servicesPurchased', 'status', 'startDate', 'contractEndDate',
+          'monthlyRetainerCents', 'currency', 'internalNotes', 'leadId',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.contactPerson is string && data.contactPerson.size() >= 1 && data.contactPerson.size() <= 120 &&
+        isValidEmail(data.businessEmail) &&
+        data.companyName is string && data.companyName.size() >= 1 && data.companyName.size() <= 160 &&
+        (!('website' in data) || (data.website is string && data.website.size() <= 300)) &&
+        (!('servicesPurchased' in data) || (
+          data.servicesPurchased is list &&
+          data.servicesPurchased.size() <= 10 &&
+          (data.servicesPurchased.size() == 0 || (data.servicesPurchased[0] is string && data.servicesPurchased[0].size() <= 120))
+        )) &&
+        data.status in ['Prospect', 'Active', 'Paused', 'Completed', 'Archived'] &&
+        (!('startDate' in data) || (data.startDate is string && data.startDate.size() <= 40)) &&
+        (!('contractEndDate' in data) || (data.contractEndDate is string && data.contractEndDate.size() <= 40)) &&
+        data.monthlyRetainerCents is int && data.monthlyRetainerCents >= 0 && data.monthlyRetainerCents <= 1000000000 &&
+        isValidCurrency(data.currency) &&
+        (!('internalNotes' in data) || (data.internalNotes is string && data.internalNotes.size() <= 5000)) &&
+        (!('leadId' in data) || (data.leadId is string && data.leadId.size() <= 128)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidProject(data) {
+      return data.keys().hasAll([
+          'clientId', 'clientName', 'title', 'status',
+          'valueCents', 'currency', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'clientId', 'clientName', 'title', 'description', 'status',
+          'deadline', 'valueCents', 'currency', 'deliverables',
+          'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.clientId) &&
+        data.clientName is string && data.clientName.size() >= 1 && data.clientName.size() <= 160 &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 180 &&
+        (!('description' in data) || (data.description is string && data.description.size() <= 4000)) &&
+        data.status in ['Not Started', 'In Progress', 'Under Review', 'Completed', 'On Hold'] &&
+        (!('deadline' in data) || (data.deadline is string && data.deadline.size() <= 40)) &&
+        data.valueCents is int && data.valueCents >= 0 && data.valueCents <= 1000000000 &&
+        isValidCurrency(data.currency) &&
+        (!('deliverables' in data) || (data.deliverables is string && data.deliverables.size() <= 2000)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidPayment(data) {
+      return data.keys().hasAll([
+          'clientId', 'clientName', 'amountCents', 'currency',
+          'paymentDate', 'paymentMethod', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'clientId', 'clientName', 'projectId', 'invoiceNumber',
+          'amountCents', 'currency', 'paymentDate', 'dueDate',
+          'paymentMethod', 'reference', 'status', 'notes',
+          'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.clientId) &&
+        data.clientName is string && data.clientName.size() >= 1 && data.clientName.size() <= 160 &&
+        (!('projectId' in data) || (data.projectId is string && data.projectId.size() <= 128)) &&
+        (!('invoiceNumber' in data) || (data.invoiceNumber is string && data.invoiceNumber.size() <= 60)) &&
+        data.amountCents is int && data.amountCents >= 0 && data.amountCents <= 1000000000 &&
+        isValidCurrency(data.currency) &&
+        data.paymentDate is string && data.paymentDate.size() <= 40 &&
+        (!('dueDate' in data) || (data.dueDate is string && data.dueDate.size() <= 40)) &&
+        data.paymentMethod in ['Bank Transfer', 'Wire', 'ACH', 'Card', 'Check', 'Other'] &&
+        (!('reference' in data) || (data.reference is string && data.reference.size() <= 120)) &&
+        data.status in ['Paid', 'Pending', 'Overdue'] &&
+        (!('notes' in data) || (data.notes is string && data.notes.size() <= 2000)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidInvoice(data) {
+      return data.keys().hasAll([
+          'invoiceNumber', 'clientId', 'clientName', 'amountCents',
+          'currency', 'issueDate', 'dueDate', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'invoiceNumber', 'clientId', 'clientName', 'projectId',
+          'amountCents', 'currency', 'issueDate', 'dueDate', 'status',
+          'lineItemsSummary', 'notes', 'createdAt', 'updatedAt'
+        ]) &&
+        data.invoiceNumber is string && data.invoiceNumber.size() >= 1 && data.invoiceNumber.size() <= 60 &&
+        isValidId(data.clientId) &&
+        data.clientName is string && data.clientName.size() >= 1 && data.clientName.size() <= 160 &&
+        (!('projectId' in data) || (data.projectId is string && data.projectId.size() <= 128)) &&
+        data.amountCents is int && data.amountCents >= 0 && data.amountCents <= 1000000000 &&
+        isValidCurrency(data.currency) &&
+        data.issueDate is string && data.issueDate.size() <= 40 &&
+        data.dueDate is string && data.dueDate.size() <= 40 &&
+        data.status in ['Draft', 'Pending', 'Paid', 'Overdue'] &&
+        (!('lineItemsSummary' in data) || (data.lineItemsSummary is string && data.lineItemsSummary.size() <= 2000)) &&
+        (!('notes' in data) || (data.notes is string && data.notes.size() <= 2000)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidService(data) {
+      return data.keys().hasAll([
+          'order', 'slug', 'number', 'title', 'shortDescription',
+          'fullDescription', 'includedItems', 'suitableFor',
+          'businessValue', 'ctaText', 'published', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'order', 'slug', 'number', 'title', 'shortDescription',
+          'fullDescription', 'includedItems', 'suitableFor',
+          'businessValue', 'ctaText', 'published', 'updatedAt'
+        ]) &&
+        data.order is int && data.order >= 1 && data.order <= 50 &&
+        data.slug is string && data.slug.size() >= 1 && data.slug.size() <= 80 && data.slug.matches('^[a-z0-9\\-]+$') &&
+        data.number is string && data.number.size() >= 1 && data.number.size() <= 10 &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 120 &&
+        data.shortDescription is string && data.shortDescription.size() >= 1 && data.shortDescription.size() <= 400 &&
+        data.fullDescription is string && data.fullDescription.size() >= 1 && data.fullDescription.size() <= 3000 &&
+        data.includedItems is list && data.includedItems.size() <= 12 &&
+        (data.includedItems.size() == 0 || (data.includedItems[0] is string && data.includedItems[0].size() <= 250)) &&
+        data.suitableFor is string && data.suitableFor.size() <= 600 &&
+        data.businessValue is string && data.businessValue.size() <= 600 &&
+        data.ctaText is string && data.ctaText.size() >= 1 && data.ctaText.size() <= 80 &&
+        data.published is bool &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidPortfolio(data) {
+      return data.keys().hasAll([
+          'title', 'brandName', 'industry', 'summary', 'description',
+          'servicesProvided', 'isDemonstration', 'featuredImage',
+          'status', 'sortOrder', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'title', 'brandName', 'industry', 'summary', 'description',
+          'servicesProvided', 'verifiedResults', 'isDemonstration', 'featuredImage',
+          'status', 'sortOrder', 'createdAt', 'updatedAt'
+        ]) &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+        data.brandName is string && data.brandName.size() >= 1 && data.brandName.size() <= 120 &&
+        data.industry is string && data.industry.size() >= 1 && data.industry.size() <= 80 &&
+        data.summary is string && data.summary.size() >= 1 && data.summary.size() <= 500 &&
+        data.description is string && data.description.size() >= 1 && data.description.size() <= 4000 &&
+        data.servicesProvided is list && data.servicesProvided.size() <= 10 &&
+        (data.servicesProvided.size() == 0 || (data.servicesProvided[0] is string && data.servicesProvided[0].size() <= 120)) &&
+        (!('verifiedResults' in data) || (data.verifiedResults is string && data.verifiedResults.size() <= 800)) &&
+        data.isDemonstration is bool &&
+        data.featuredImage is string && data.featuredImage.size() <= 500 &&
+        data.status in ['Published', 'Draft'] &&
+        data.sortOrder is int && data.sortOrder >= 0 && data.sortOrder <= 1000 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidSiteContent(data) {
+      return data.keys().hasAll([
+          'heroHeadline', 'heroSupportingCopy', 'heroPrimaryCta',
+          'heroSecondaryCta', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'heroHeadline', 'heroSupportingCopy', 'heroPrimaryCta',
+          'heroSecondaryCta', 'positioningHeadline', 'positioningCopy',
+          'whyHeadline', 'finalCtaHeadline', 'finalCtaCopy', 'finalCtaButton',
+          'aboutPhilosophy', 'aboutMission', 'aboutApproach', 'aboutTeam',
+          'aboutValues', 'footerTagline', 'footerCopyright', 'updatedAt'
+        ]) &&
+        data.heroHeadline is string && data.heroHeadline.size() >= 1 && data.heroHeadline.size() <= 200 &&
+        data.heroSupportingCopy is string && data.heroSupportingCopy.size() >= 1 && data.heroSupportingCopy.size() <= 600 &&
+        data.heroPrimaryCta is string && data.heroPrimaryCta.size() >= 1 && data.heroPrimaryCta.size() <= 80 &&
+        data.heroSecondaryCta is string && data.heroSecondaryCta.size() >= 1 && data.heroSecondaryCta.size() <= 80 &&
+        (!('positioningHeadline' in data) || (data.positioningHeadline is string && data.positioningHeadline.size() <= 200)) &&
+        (!('positioningCopy' in data) || (data.positioningCopy is string && data.positioningCopy.size() <= 1200)) &&
+        (!('whyHeadline' in data) || (data.whyHeadline is string && data.whyHeadline.size() <= 200)) &&
+        (!('finalCtaHeadline' in data) || (data.finalCtaHeadline is string && data.finalCtaHeadline.size() <= 200)) &&
+        (!('finalCtaCopy' in data) || (data.finalCtaCopy is string && data.finalCtaCopy.size() <= 600)) &&
+        (!('finalCtaButton' in data) || (data.finalCtaButton is string && data.finalCtaButton.size() <= 80)) &&
+        (!('aboutPhilosophy' in data) || (data.aboutPhilosophy is string && data.aboutPhilosophy.size() <= 2500)) &&
+        (!('aboutMission' in data) || (data.aboutMission is string && data.aboutMission.size() <= 2000)) &&
+        (!('aboutApproach' in data) || (data.aboutApproach is string && data.aboutApproach.size() <= 2500)) &&
+        (!('aboutTeam' in data) || (data.aboutTeam is string && data.aboutTeam.size() <= 2000)) &&
+        (!('aboutValues' in data) || (data.aboutValues is string && data.aboutValues.size() <= 2000)) &&
+        (!('footerTagline' in data) || (data.footerTagline is string && data.footerTagline.size() <= 300)) &&
+        (!('footerCopyright' in data) || (data.footerCopyright is string && data.footerCopyright.size() <= 200)) &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidAgencySettings(data) {
+      return data.keys().hasAll(['agencyName', 'contactEmail', 'defaultCurrency', 'updatedAt']) &&
+        data.keys().hasOnly([
+          'agencyName', 'logoText', 'logoImageUrl', 'contactEmail', 'phoneNumber',
+          'calendlyUrl', 'fallbackBookingNote', 'instagramUrl', 'linkedinUrl',
+          'tiktokUrl', 'xUrl', 'defaultCurrency', 'businessInfo', 'updatedAt'
+        ]) &&
+        data.agencyName is string && data.agencyName.size() >= 1 && data.agencyName.size() <= 120 &&
+        (!('logoText' in data) || (data.logoText is string && data.logoText.size() <= 60)) &&
+        (!('logoImageUrl' in data) || (data.logoImageUrl is string && data.logoImageUrl.size() <= 500)) &&
+        isValidEmail(data.contactEmail) &&
+        (!('phoneNumber' in data) || (data.phoneNumber is string && data.phoneNumber.size() <= 60)) &&
+        (!('calendlyUrl' in data) || (data.calendlyUrl is string && data.calendlyUrl.size() <= 500)) &&
+        (!('fallbackBookingNote' in data) || (data.fallbackBookingNote is string && data.fallbackBookingNote.size() <= 300)) &&
+        (!('instagramUrl' in data) || (data.instagramUrl is string && data.instagramUrl.size() <= 300)) &&
+        (!('linkedinUrl' in data) || (data.linkedinUrl is string && data.linkedinUrl.size() <= 300)) &&
+        (!('tiktokUrl' in data) || (data.tiktokUrl is string && data.tiktokUrl.size() <= 300)) &&
+        (!('xUrl' in data) || (data.xUrl is string && data.xUrl.size() <= 300)) &&
+        isValidCurrency(data.defaultCurrency) &&
+        (!('businessInfo' in data) || (data.businessInfo is string && data.businessInfo.size() <= 1000)) &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidActivityLog(data) {
+      return data.keys().hasAll([
+          'actorUid', 'actorEmail', 'action', 'entityType',
+          'entityId', 'summary', 'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'actorUid', 'actorEmail', 'action', 'entityType',
+          'entityId', 'summary', 'createdAt'
+        ]) &&
+        isValidId(data.actorUid) &&
+        data.actorUid == request.auth.uid &&
+        data.actorEmail is string && data.actorEmail.size() <= 254 &&
+        data.action is string && data.action.size() >= 1 && data.action.size() <= 120 &&
+        data.entityType is string && data.entityType.size() >= 1 && data.entityType.size() <= 60 &&
+        data.entityId is string && data.entityId.size() >= 1 && data.entityId.size() <= 128 &&
+        data.summary is string && data.summary.size() >= 1 && data.summary.size() <= 500 &&
+        data.createdAt == request.time;
+    }
+
+    // -------------------------------------------------------------------------
+    // Collection Rules
+    // -------------------------------------------------------------------------
+
+    // Startup connection check document
+    match /test/{docId} {
+      allow get: if docId == 'connection';
+      allow list, write: if false;
+    }
+
+    // Authorized Administrators (No public registration)
+    match /admins/{adminId} {
+      allow get: if isValidId(adminId) && (isAdmin() || (isBootstrappedOwner() && adminId == request.auth.uid));
+      allow list: if isAdmin();
+      allow create: if isValidId(adminId) &&
+        isValidAdmin(incoming()) &&
+        (isAdmin() || (isBootstrappedOwner() && adminId == request.auth.uid && incoming().uid == request.auth.uid)) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(adminId) &&
+        isAdmin() &&
+        isValidAdmin(incoming()) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time;
+      allow delete: if isValidId(adminId) && isAdmin() && adminId != request.auth.uid;
+    }
+
+    // Leads (Public create with strict schema; Admin-only read/update/delete)
+    match /leads/{leadId} {
+      allow get: if isValidId(leadId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(leadId) && (
+        isValidPublicLeadCreate(incoming()) ||
+        (isAdmin() && isValidLeadAdmin(incoming()) && incoming().createdAt == request.time && incoming().updatedAt == request.time)
+      );
+      allow update: if isValidId(leadId) &&
+        isAdmin() &&
+        isValidLeadAdmin(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'name', 'email', 'brand', 'website', 'adSpend', 'requestedService',
+          'message', 'status', 'internalNotes', 'followUpDate',
+          'discoveryCallBooked', 'source', 'updatedAt'
+        ]);
+      allow delete: if isValidId(leadId) && isAdmin();
+    }
+
+    // Clients (Admin-only)
+    match /clients/{clientId} {
+      allow get: if isValidId(clientId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(clientId) &&
+        isAdmin() &&
+        isValidClient(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(clientId) &&
+        isAdmin() &&
+        isValidClient(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'contactPerson', 'businessEmail', 'companyName', 'website',
+          'servicesPurchased', 'status', 'startDate', 'contractEndDate',
+          'monthlyRetainerCents', 'currency', 'internalNotes', 'leadId', 'updatedAt'
+        ]);
+      allow delete: if isValidId(clientId) && isAdmin();
+    }
+
+    // Projects (Admin-only, relational parent check on clients)
+    match /projects/{projectId} {
+      allow get: if isValidId(projectId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(projectId) &&
+        isAdmin() &&
+        isValidProject(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        exists(/databases/$(database)/documents/clients/$(incoming().clientId));
+      allow update: if isValidId(projectId) &&
+        isAdmin() &&
+        isValidProject(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        exists(/databases/$(database)/documents/clients/$(incoming().clientId)) &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'clientId', 'clientName', 'title', 'description', 'status',
+          'deadline', 'valueCents', 'currency', 'deliverables', 'updatedAt'
+        ]);
+      allow delete: if isValidId(projectId) && isAdmin();
+    }
+
+    // Payments (Admin-only, relational parent check on clients)
+    match /payments/{paymentId} {
+      allow get: if isValidId(paymentId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(paymentId) &&
+        isAdmin() &&
+        isValidPayment(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        exists(/databases/$(database)/documents/clients/$(incoming().clientId));
+      allow update: if isValidId(paymentId) &&
+        isAdmin() &&
+        isValidPayment(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        exists(/databases/$(database)/documents/clients/$(incoming().clientId)) &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'clientId', 'clientName', 'projectId', 'invoiceNumber',
+          'amountCents', 'currency', 'paymentDate', 'dueDate',
+          'paymentMethod', 'reference', 'status', 'notes', 'updatedAt'
+        ]);
+      allow delete: if isValidId(paymentId) && isAdmin();
+    }
+
+    // Invoices (Admin-only, relational parent check on clients)
+    match /invoices/{invoiceId} {
+      allow get: if isValidId(invoiceId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(invoiceId) &&
+        isAdmin() &&
+        isValidInvoice(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        exists(/databases/$(database)/documents/clients/$(incoming().clientId));
+      allow update: if isValidId(invoiceId) &&
+        isAdmin() &&
+        isValidInvoice(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        exists(/databases/$(database)/documents/clients/$(incoming().clientId)) &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'invoiceNumber', 'clientId', 'clientName', 'projectId',
+          'amountCents', 'currency', 'issueDate', 'dueDate', 'status',
+          'lineItemsSummary', 'notes', 'updatedAt'
+        ]);
+      allow delete: if isValidId(invoiceId) && isAdmin();
+    }
+
+    // Services (Public read for published items only; Admin full management)
+    match /services/{serviceId} {
+      allow get: if isValidId(serviceId) && ((resource != null && existing().published == true) || isAdmin());
+      allow list: if resource.data.published == true || isAdmin();
+      allow create: if isValidId(serviceId) &&
+        isAdmin() &&
+        isValidService(incoming()) &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(serviceId) &&
+        isAdmin() &&
+        isValidService(incoming()) &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'order', 'slug', 'number', 'title', 'shortDescription',
+          'fullDescription', 'includedItems', 'suitableFor',
+          'businessValue', 'ctaText', 'published', 'updatedAt'
+        ]);
+      allow delete: if isValidId(serviceId) && isAdmin();
+    }
+
+    // Portfolio (Public read for Published items only; Admin full management)
+    match /portfolio/{projectId} {
+      allow get: if isValidId(projectId) && ((resource != null && existing().status == 'Published') || isAdmin());
+      allow list: if resource.data.status == 'Published' || isAdmin();
+      allow create: if isValidId(projectId) &&
+        isAdmin() &&
+        isValidPortfolio(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(projectId) &&
+        isAdmin() &&
+        isValidPortfolio(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'brandName', 'industry', 'summary', 'description',
+          'servicesProvided', 'verifiedResults', 'isDemonstration', 'featuredImage',
+          'status', 'sortOrder', 'updatedAt'
+        ]);
+      allow delete: if isValidId(projectId) && isAdmin();
+    }
+
+    // Site Content (Public read for 'public' doc; Admin full management)
+    match /siteContent/{sectionId} {
+      allow get: if isValidId(sectionId) && (sectionId == 'public' || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isValidId(sectionId) &&
+        isAdmin() &&
+        isValidSiteContent(incoming()) &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(sectionId) &&
+        isAdmin() &&
+        isValidSiteContent(incoming()) &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'heroHeadline', 'heroSupportingCopy', 'heroPrimaryCta',
+          'heroSecondaryCta', 'positioningHeadline', 'positioningCopy',
+          'whyHeadline', 'finalCtaHeadline', 'finalCtaCopy', 'finalCtaButton',
+          'aboutPhilosophy', 'aboutMission', 'aboutApproach', 'aboutTeam',
+          'aboutValues', 'footerTagline', 'footerCopyright', 'updatedAt'
+        ]);
+      allow delete: if isValidId(sectionId) && isAdmin();
+    }
+
+    // Agency Settings (Public read for 'public' config; Admin full management)
+    match /settings/{settingId} {
+      allow get: if isValidId(settingId) && (settingId == 'public' || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isValidId(settingId) &&
+        isAdmin() &&
+        isValidAgencySettings(incoming()) &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(settingId) &&
+        isAdmin() &&
+        isValidAgencySettings(incoming()) &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'agencyName', 'logoText', 'logoImageUrl', 'contactEmail', 'phoneNumber',
+          'calendlyUrl', 'fallbackBookingNote', 'instagramUrl', 'linkedinUrl',
+          'tiktokUrl', 'xUrl', 'defaultCurrency', 'businessInfo', 'updatedAt'
+        ]);
+      allow delete: if isValidId(settingId) && isAdmin();
+    }
+
+    // Activity Logs (Admin read & append-only create; immutable)
+    match /activityLogs/{logId} {
+      allow get: if isValidId(logId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(logId) && isAdmin() && isValidActivityLog(incoming());
+      allow update, delete: if false;
+    }
+  }
+}

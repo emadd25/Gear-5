@@ -1,0 +1,829 @@
+{
+  "entities": {
+    "Admin": {
+      "title": "Admin",
+      "description": "Authorized Gear 5 administrator account.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 254,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "enum": ["owner", "admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "name", "role", "createdAt", "updatedAt"]
+    },
+    "Lead": {
+      "title": "Lead",
+      "description": "Prospective beauty brand enquiry submitted via the public contact experience.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 254,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+        },
+        "brand": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "website": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 300
+        },
+        "adSpend": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "requestedService": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "New",
+            "Contacted",
+            "Qualified",
+            "Discovery Call Booked",
+            "Proposal Sent",
+            "Won",
+            "Lost"
+          ]
+        },
+        "internalNotes": {
+          "type": "string",
+          "maxLength": 5000
+        },
+        "followUpDate": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "discoveryCallBooked": {
+          "type": "boolean"
+        },
+        "source": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "name",
+        "email",
+        "brand",
+        "website",
+        "requestedService",
+        "message",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Client": {
+      "title": "Client",
+      "description": "Beauty brand client managed inside the Gear 5 CRM.",
+      "type": "object",
+      "properties": {
+        "contactPerson": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "businessEmail": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 254,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+        },
+        "companyName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "website": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "servicesPurchased": {
+          "type": "array"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Prospect", "Active", "Paused", "Completed", "Archived"]
+        },
+        "startDate": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "contractEndDate": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "monthlyRetainerCents": {
+          "type": "integer"
+        },
+        "currency": {
+          "type": "string",
+          "enum": ["USD", "EUR", "GBP", "AUD", "CAD"]
+        },
+        "internalNotes": {
+          "type": "string",
+          "maxLength": 5000
+        },
+        "leadId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "contactPerson",
+        "businessEmail",
+        "companyName",
+        "status",
+        "monthlyRetainerCents",
+        "currency",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "Creative strategy or ad production engagement linked to a client.",
+      "type": "object",
+      "properties": {
+        "clientId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "clientName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "Not Started",
+            "In Progress",
+            "Under Review",
+            "Completed",
+            "On Hold"
+          ]
+        },
+        "deadline": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "valueCents": {
+          "type": "integer"
+        },
+        "currency": {
+          "type": "string",
+          "enum": ["USD", "EUR", "GBP", "AUD", "CAD"]
+        },
+        "deliverables": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "clientId",
+        "clientName",
+        "title",
+        "status",
+        "valueCents",
+        "currency",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Manual client payment and settlement record stored in integer minor currency units.",
+      "type": "object",
+      "properties": {
+        "clientId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "clientName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "projectId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "invoiceNumber": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "amountCents": {
+          "type": "integer"
+        },
+        "currency": {
+          "type": "string",
+          "enum": ["USD", "EUR", "GBP", "AUD", "CAD"]
+        },
+        "paymentDate": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "dueDate": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["Bank Transfer", "Wire", "ACH", "Card", "Check", "Other"]
+        },
+        "reference": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Paid", "Pending", "Overdue"]
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "clientId",
+        "clientName",
+        "amountCents",
+        "currency",
+        "paymentDate",
+        "paymentMethod",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Invoice": {
+      "title": "Invoice",
+      "description": "Manual client invoice record linked to a client.",
+      "type": "object",
+      "properties": {
+        "invoiceNumber": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "clientId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "clientName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "projectId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "amountCents": {
+          "type": "integer"
+        },
+        "currency": {
+          "type": "string",
+          "enum": ["USD", "EUR", "GBP", "AUD", "CAD"]
+        },
+        "issueDate": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "dueDate": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Draft", "Pending", "Paid", "Overdue"]
+        },
+        "lineItemsSummary": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "invoiceNumber",
+        "clientId",
+        "clientName",
+        "amountCents",
+        "currency",
+        "issueDate",
+        "dueDate",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Service": {
+      "title": "Service",
+      "description": "Publicly configurable Gear 5 service offering.",
+      "type": "object",
+      "properties": {
+        "order": {
+          "type": "integer"
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[a-z0-9\\-]+$"
+        },
+        "number": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 10
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "shortDescription": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "fullDescription": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 3000
+        },
+        "includedItems": {
+          "type": "array"
+        },
+        "suitableFor": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "businessValue": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "ctaText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "published": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "order",
+        "slug",
+        "number",
+        "title",
+        "shortDescription",
+        "fullDescription",
+        "includedItems",
+        "suitableFor",
+        "businessValue",
+        "ctaText",
+        "published",
+        "updatedAt"
+      ]
+    },
+    "PortfolioProject": {
+      "title": "PortfolioProject",
+      "description": "Public work showcase item managed by administrators.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "brandName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "industry": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "servicesProvided": {
+          "type": "array"
+        },
+        "verifiedResults": {
+          "type": "string",
+          "maxLength": 800
+        },
+        "isDemonstration": {
+          "type": "boolean"
+        },
+        "featuredImage": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Published", "Draft"]
+        },
+        "sortOrder": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "title",
+        "brandName",
+        "industry",
+        "summary",
+        "description",
+        "servicesProvided",
+        "isDemonstration",
+        "featuredImage",
+        "status",
+        "sortOrder",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SiteContent": {
+      "title": "SiteContent",
+      "description": "Editable public copy across Homepage, About, Legal, and Footer.",
+      "type": "object",
+      "properties": {
+        "heroHeadline": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "heroSupportingCopy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600
+        },
+        "heroPrimaryCta": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "heroSecondaryCta": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "positioningHeadline": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "positioningCopy": {
+          "type": "string",
+          "maxLength": 1200
+        },
+        "whyHeadline": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "finalCtaHeadline": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "finalCtaCopy": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "finalCtaButton": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "aboutPhilosophy": {
+          "type": "string",
+          "maxLength": 2500
+        },
+        "aboutMission": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "aboutApproach": {
+          "type": "string",
+          "maxLength": 2500
+        },
+        "aboutTeam": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "aboutValues": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "footerTagline": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "footerCopyright": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "heroHeadline",
+        "heroSupportingCopy",
+        "heroPrimaryCta",
+        "heroSecondaryCta",
+        "updatedAt"
+      ]
+    },
+    "AgencySettings": {
+      "title": "AgencySettings",
+      "description": "Publicly readable agency configuration including Calendly booking URL and business contact details.",
+      "type": "object",
+      "properties": {
+        "agencyName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "logoText": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "logoImageUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "contactEmail": {
+          "type": "string",
+          "maxLength": 254
+        },
+        "phoneNumber": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "calendlyUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "fallbackBookingNote": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "instagramUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "linkedinUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "tiktokUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "xUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "defaultCurrency": {
+          "type": "string",
+          "enum": ["USD", "EUR", "GBP", "AUD", "CAD"]
+        },
+        "businessInfo": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "agencyName",
+        "contactEmail",
+        "defaultCurrency",
+        "updatedAt"
+      ]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Immutable administrative audit trail record.",
+      "type": "object",
+      "properties": {
+        "actorUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "actorEmail": {
+          "type": "string",
+          "maxLength": 254
+        },
+        "action": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "entityType": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "entityId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "actorUid",
+        "actorEmail",
+        "action",
+        "entityType",
+        "entityId",
+        "summary",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/Admin" },
+      "description": "Authorized Gear 5 administrators."
+    },
+    "/leads/{leadId}": {
+      "schema": { "$ref": "#/entities/Lead" },
+      "description": "Public enquiries and CRM lead pipeline."
+    },
+    "/clients/{clientId}": {
+      "schema": { "$ref": "#/entities/Client" },
+      "description": "Active and historical beauty brand clients."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/Project" },
+      "description": "Client creative strategy and production projects."
+    },
+    "/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/Payment" },
+      "description": "Manual payment records with integer minor currency amounts."
+    },
+    "/invoices/{invoiceId}": {
+      "schema": { "$ref": "#/entities/Invoice" },
+      "description": "Manual invoice records."
+    },
+    "/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/Service" },
+      "description": "Published and draft agency services."
+    },
+    "/portfolio/{projectId}": {
+      "schema": { "$ref": "#/entities/PortfolioProject" },
+      "description": "Portfolio case studies and demonstration concepts."
+    },
+    "/siteContent/{sectionId}": {
+      "schema": { "$ref": "#/entities/SiteContent" },
+      "description": "Public website copy sections."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/AgencySettings" },
+      "description": "Agency configuration and Calendly booking settings."
+    },
+    "/activityLogs/{logId}": {
+      "schema": { "$ref": "#/entities/ActivityLog" },
+      "description": "Append-only administrative audit logs."
+    }
+  }
+}

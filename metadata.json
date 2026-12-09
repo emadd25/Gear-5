@@ -1,0 +1,8 @@
+{
+  "name": "Gear 5",
+  "description": "Research-driven creative strategy agency specialising in 7–9 figure beauty brands.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
