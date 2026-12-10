@@ -65,9 +65,9 @@ export const ContactPage: React.FC = () => {
   const validate = (): boolean => {
     const next: Record<string, string> = {};
     if (name.trim().length < 2) next.name = 'Please enter your full name.';
-    if (!VALIDATION.EMAIL_REGEX.test(email.trim())) next.email = 'Please enter a valid work email.';
+    if (!VALIDATION.EMAIL_REGEX.test(email.trim())) next.email = 'Please enter a valid personal email.';
     if (!brand.trim()) next.brand = 'Please enter your brand name.';
-    if (!isValidHttpUrl(website.trim())) {
+    if (website.trim() && !isValidHttpUrl(website.trim())) {
       next.website = 'Please enter a valid brand website URL (e.g. https://yourbrand.com).';
     }
     if (!requestedService.trim()) next.requestedService = 'Please select what your brand needs help with.';
@@ -113,10 +113,12 @@ export const ContactPage: React.FC = () => {
 
     setSubmitting(true);
     try {
-      const normalizedWebsite =
-        website.trim().startsWith('http://') || website.trim().startsWith('https://')
-          ? website.trim()
-          : `https://${website.trim()}`;
+      const trimmedWebsite = website.trim();
+      const normalizedWebsite = trimmedWebsite
+        ? trimmedWebsite.startsWith('http://') || trimmedWebsite.startsWith('https://')
+          ? trimmedWebsite
+          : `https://${trimmedWebsite}`
+        : '';
 
       const leadId = await submitPublicLead({
         name,
@@ -269,7 +271,7 @@ export const ContactPage: React.FC = () => {
                     <h2 className="text-2xl lg:text-3xl font-bold text-ink">Enquiry Received</h2>
                     <p className="text-base text-muted leading-relaxed max-w-lg">
                       Thank you, {name || 'partner'}. We have recorded your brief for{' '}
-                      <span className="text-ink font-medium">{brand}</span> and will review your website and creative goals prior to following up at{' '}
+                      <span className="text-ink font-medium">{brand}</span> and will review your brief and creative goals prior to following up at{' '}
                       <span className="text-ink">{email}</span>.
                     </p>
                   </div>
@@ -342,7 +344,7 @@ export const ContactPage: React.FC = () => {
 
                     <div className="space-y-2">
                       <label htmlFor="lead-email" className="block text-xs font-medium text-ink">
-                        Work Email *
+                        Personal Email *
                       </label>
                       <input
                         id="lead-email"
@@ -351,7 +353,7 @@ export const ContactPage: React.FC = () => {
                         maxLength={VALIDATION.MAX_EMAIL}
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        placeholder="alex@brandname.com"
+                        placeholder="alex.morgan@email.com"
                         className={inputClass}
                       />
                       {errors.email && <p className="text-xs text-red-600 dark:text-red-400">{errors.email}</p>}
@@ -378,12 +380,11 @@ export const ContactPage: React.FC = () => {
 
                     <div className="space-y-2">
                       <label htmlFor="lead-website" className="block text-xs font-medium text-ink">
-                        Website URL *
+                        Website URL (Optional)
                       </label>
                       <input
                         id="lead-website"
                         type="url"
-                        required
                         maxLength={VALIDATION.MAX_WEBSITE}
                         value={website}
                         onChange={(e) => setWebsite(e.target.value)}

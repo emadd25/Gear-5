@@ -32,7 +32,7 @@ export const LegalPage: React.FC<{ mode: 'privacy' | 'terms' }> = ({ mode }) => 
         {isPrivacy ? (
           <div className="space-y-6 text-sm sm:text-base text-muted leading-relaxed">
             <p>
-              {settings.agencyName || 'Gear 5'} respects the confidentiality of prospective and active beauty brand partners. Information submitted through our enquiry form—including your name, work email, brand name, website URL, optional advertising spend tier, and project notes—is used strictly to evaluate partnership fit and respond to your request.
+              {settings.agencyName || 'Gear 5'} respects the confidentiality of prospective and active beauty brand partners. Information submitted through our enquiry form—including your name, personal email, brand name, optional website URL, optional advertising spend tier, and project notes—is used strictly to evaluate partnership fit and respond to your request.
             </p>
             <p>
               We do not sell, rent, or distribute enquiry records to third-party data brokers. Access to stored enquiry and client records is restricted to authenticated and authorized Gear 5 administrators.

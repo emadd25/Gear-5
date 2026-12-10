@@ -98,7 +98,7 @@ export interface LeadRecord {
   name: string;
   email: string;
   brand: string;
-  website: string;
+  website?: string;
   adSpend?: string;
   requestedService: string;
   message: string;

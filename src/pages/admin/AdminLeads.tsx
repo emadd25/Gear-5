@@ -106,7 +106,7 @@ export const AdminLeads: React.FC = () => {
         contactPerson: editForm.name || selectedLead.name,
         businessEmail: editForm.email || selectedLead.email,
         companyName: editForm.brand || selectedLead.brand,
-        website: editForm.website || selectedLead.website,
+        website: editForm.website ?? selectedLead.website ?? '',
         servicesPurchased: [editForm.requestedService || selectedLead.requestedService],
         status: 'Active',
         startDate: new Date().toISOString().slice(0, 10),
@@ -312,7 +312,7 @@ export const AdminLeads: React.FC = () => {
                 />
               </div>
               <div className="space-y-1.5">
-                <label className="text-muted">Work Email</label>
+                <label className="text-muted">Personal Email</label>
                 <input
                   type="email"
                   required
@@ -333,7 +333,7 @@ export const AdminLeads: React.FC = () => {
               </div>
               <div className="space-y-1.5">
                 <label className="text-muted flex items-center justify-between">
-                  <span>Website</span>
+                  <span>Website (Optional)</span>
                   {sanitizeExternalUrl(editForm.website) && (
                     <a
                       href={sanitizeExternalUrl(editForm.website)!}
@@ -348,7 +348,6 @@ export const AdminLeads: React.FC = () => {
                 </label>
                 <input
                   type="text"
-                  required
                   value={editForm.website || ''}
                   onChange={(e) => setEditForm((f) => ({ ...f, website: e.target.value }))}
                   className={fieldClass}

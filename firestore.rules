@@ -66,7 +66,7 @@ service cloud.firestore {
 
     function isValidPublicLeadCreate(data) {
       return data.keys().hasAll([
-          'name', 'email', 'brand', 'website', 'requestedService',
+          'name', 'email', 'brand', 'requestedService',
           'message', 'status', 'internalNotes', 'discoveryCallBooked',
           'createdAt', 'updatedAt'
         ]) &&
@@ -78,7 +78,7 @@ service cloud.firestore {
         data.name is string && data.name.size() >= 2 && data.name.size() <= 120 &&
         isValidEmail(data.email) &&
         data.brand is string && data.brand.size() >= 1 && data.brand.size() <= 120 &&
-        data.website is string && data.website.size() >= 3 && data.website.size() <= 300 &&
+        (!('website' in data) || (data.website is string && data.website.size() <= 300)) &&
         (!('adSpend' in data) || (data.adSpend is string && data.adSpend.size() <= 80)) &&
         data.requestedService is string && data.requestedService.size() >= 2 && data.requestedService.size() <= 120 &&
         data.message is string && data.message.size() <= 4000 &&
@@ -93,7 +93,7 @@ service cloud.firestore {
 
     function isValidLeadAdmin(data) {
       return data.keys().hasAll([
-          'name', 'email', 'brand', 'website', 'requestedService',
+          'name', 'email', 'brand', 'requestedService',
           'message', 'status', 'internalNotes', 'discoveryCallBooked',
           'createdAt', 'updatedAt'
         ]) &&
@@ -105,7 +105,7 @@ service cloud.firestore {
         data.name is string && data.name.size() >= 2 && data.name.size() <= 120 &&
         isValidEmail(data.email) &&
         data.brand is string && data.brand.size() >= 1 && data.brand.size() <= 120 &&
-        data.website is string && data.website.size() >= 3 && data.website.size() <= 300 &&
+        (!('website' in data) || (data.website is string && data.website.size() <= 300)) &&
         (!('adSpend' in data) || (data.adSpend is string && data.adSpend.size() <= 80)) &&
         data.requestedService is string && data.requestedService.size() >= 2 && data.requestedService.size() <= 120 &&
         data.message is string && data.message.size() <= 4000 &&
