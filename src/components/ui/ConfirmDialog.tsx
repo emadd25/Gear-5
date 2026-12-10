@@ -37,41 +37,43 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 px-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-xs px-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="confirm-dialog-title"
     >
-      <div className="w-full max-w-md bg-[#191919] border border-[#282828] p-6 space-y-5 shadow-2xl">
+      <div className="w-full max-w-md bg-surface-elevated dark:bg-surface border border-hairline p-6 space-y-5 shadow-2xl">
         <div className="flex items-start justify-between gap-4">
           <div className="flex items-start gap-3">
             <AlertTriangle
-              className={`w-5 h-5 shrink-0 mt-0.5 ${destructive ? 'text-red-400' : 'text-[#F5C400]'}`}
+              className={`w-5 h-5 shrink-0 mt-0.5 ${
+                destructive ? 'text-red-600 dark:text-red-400' : 'text-accent-text'
+              }`}
             />
             <div className="space-y-1.5">
-              <h2 id="confirm-dialog-title" className="text-lg font-semibold text-[#F5F3ED]">
+              <h2 id="confirm-dialog-title" className="text-lg font-semibold text-ink">
                 {title}
               </h2>
-              <p className="text-sm text-[#A4A4A4] leading-relaxed">{description}</p>
+              <p className="text-sm text-muted leading-relaxed">{description}</p>
             </div>
           </div>
           <button
             type="button"
             onClick={onCancel}
             disabled={busy}
-            className="text-[#A4A4A4] hover:text-[#F5F3ED] shrink-0"
+            className="text-muted hover:text-ink shrink-0 cursor-pointer"
             aria-label="Close dialog"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        <div className="flex items-center justify-end gap-3 pt-2 border-t border-[#282828]">
+        <div className="flex items-center justify-end gap-3 pt-2 border-t border-hairline">
           <button
             type="button"
             onClick={onCancel}
             disabled={busy}
-            className="px-4 py-2 text-sm border border-[#282828] text-[#F5F3ED] hover:border-[#A4A4A4] transition-colors whitespace-nowrap shrink-0"
+            className="px-4 py-2 text-sm border border-hairline text-ink hover:border-muted transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             {cancelLabel}
           </button>
@@ -79,10 +81,10 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
             type="button"
             onClick={onConfirm}
             disabled={busy}
-            className={`px-4 py-2 text-sm font-semibold transition-colors whitespace-nowrap shrink-0 disabled:opacity-50 ${
+            className={`px-4 py-2 text-sm font-semibold transition-colors whitespace-nowrap shrink-0 disabled:opacity-50 cursor-pointer ${
               destructive
                 ? 'bg-red-600 text-white hover:bg-red-500'
-                : 'bg-[#F5C400] text-[#101010] hover:bg-[#FFCF1A]'
+                : 'bg-gold text-obsidian hover:bg-gold-hover'
             }`}
           >
             {busy ? 'Processing...' : confirmLabel}

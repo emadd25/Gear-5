@@ -172,6 +172,8 @@ export const AdminProjects: React.FC = () => {
     }
   };
 
+  const fieldClass = 'w-full bg-canvas border border-hairline px-3 py-2 text-sm text-ink focus:border-accent-border focus:outline-none';
+
   return (
     <AdminLayout
       title="Project Management"
@@ -179,7 +181,7 @@ export const AdminProjects: React.FC = () => {
         <button
           type="button"
           onClick={openNew}
-          className="inline-flex items-center gap-2 px-4 py-2 bg-[#F5C400] text-[#101010] text-xs font-semibold hover:bg-[#FFCF1A] cursor-pointer whitespace-nowrap"
+          className="inline-flex items-center gap-2 px-4 py-2 bg-gold text-obsidian text-xs font-semibold hover:bg-gold-hover cursor-pointer whitespace-nowrap"
         >
           <Plus className="w-3.5 h-3.5" />
           <span>New Project</span>
@@ -194,8 +196,8 @@ export const AdminProjects: React.FC = () => {
             onClick={() => setStatusFilter(status)}
             className={`px-3 py-1.5 text-xs font-medium border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               statusFilter === status
-                ? 'bg-[#F5C400] text-[#101010] border-[#F5C400]'
-                : 'bg-[#191919] text-[#A4A4A4] border-[#282828] hover:text-[#F5F3ED]'
+                ? 'bg-gold text-obsidian border-gold font-semibold'
+                : 'bg-surface text-muted border-hairline hover:text-ink'
             }`}
           >
             {status}
@@ -203,21 +205,21 @@ export const AdminProjects: React.FC = () => {
         ))}
       </div>
 
-      <div className="bg-[#191919] border border-[#282828]">
+      <div className="bg-surface border border-hairline">
         {loading ? (
           <div className="p-6 space-y-3">
             {[0, 1, 2].map((n) => (
-              <div key={n} className="h-12 bg-[#101010] animate-pulse" />
+              <div key={n} className="h-12 bg-canvas animate-pulse" />
             ))}
           </div>
         ) : filtered.length === 0 ? (
           <div className="p-12 text-center space-y-3">
-            <p className="text-sm font-medium text-[#F5F3ED]">No projects in this view.</p>
+            <p className="text-sm font-medium text-ink">No projects in this view.</p>
             {clients.length > 0 && (
               <button
                 type="button"
                 onClick={openNew}
-                className="px-4 py-2 bg-[#F5C400] text-[#101010] text-xs font-semibold cursor-pointer"
+                className="px-4 py-2 bg-gold text-obsidian text-xs font-semibold cursor-pointer"
               >
                 Create Project
               </button>
@@ -227,7 +229,7 @@ export const AdminProjects: React.FC = () => {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-[#282828] text-[#A4A4A4]">
+                <tr className="border-b border-hairline text-muted">
                   <th className="py-3 px-4 font-medium">Project</th>
                   <th className="py-3 px-4 font-medium">Client</th>
                   <th className="py-3 px-4 font-medium">Status</th>
@@ -236,35 +238,35 @@ export const AdminProjects: React.FC = () => {
                   <th className="py-3 px-4 font-medium text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#262626]">
+              <tbody className="divide-y divide-subtle">
                 {filtered.map((project) => (
-                  <tr key={project.id} className="hover:bg-[#202020]">
+                  <tr key={project.id} className="hover:bg-hover-row">
                     <td className="py-3 px-4">
-                      <div className="font-semibold text-[#F5F3ED]">{project.title}</div>
+                      <div className="font-semibold text-ink">{project.title}</div>
                       {project.deliverables && (
-                        <div className="text-[11px] text-[#A4A4A4] truncate max-w-xs">
+                        <div className="text-[11px] text-muted truncate max-w-xs">
                           {project.deliverables}
                         </div>
                       )}
                     </td>
-                    <td className="py-3 px-4 text-[#A4A4A4]">{project.clientName}</td>
+                    <td className="py-3 px-4 text-muted">{project.clientName}</td>
                     <td className="py-3 px-4">
                       <span
                         className={
                           project.status === 'Completed'
-                            ? 'text-emerald-400 font-medium'
+                            ? 'text-emerald-700 dark:text-emerald-400 font-medium'
                             : project.status === 'On Hold'
-                              ? 'text-amber-400'
-                              : 'text-[#F5C400] font-medium'
+                              ? 'text-amber-700 dark:text-amber-400'
+                              : 'text-accent-text font-medium'
                         }
                       >
                         {project.status}
                       </span>
                     </td>
-                    <td className="py-3 px-4 font-mono tabular-nums text-[#A4A4A4]">
+                    <td className="py-3 px-4 font-mono tabular-nums text-muted">
                       {project.deadline || '—'}
                     </td>
-                    <td className="py-3 px-4 text-right font-mono tabular-nums text-[#F5F3ED]">
+                    <td className="py-3 px-4 text-right font-mono tabular-nums text-ink">
                       {formatCurrency(project.valueCents, project.currency)}
                     </td>
                     <td className="py-3 px-4 text-right">
@@ -273,7 +275,7 @@ export const AdminProjects: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => void markCompleted(project)}
-                            className="p-1.5 text-[#A4A4A4] hover:text-emerald-400 cursor-pointer"
+                            className="p-1.5 text-muted hover:text-emerald-700 dark:hover:text-emerald-400 cursor-pointer"
                             title="Mark completed"
                             aria-label={`Mark ${project.title} completed`}
                           >
@@ -283,14 +285,14 @@ export const AdminProjects: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => openEdit(project)}
-                          className="px-2.5 py-1 border border-[#282828] text-[#F5F3ED] hover:border-[#F5C400] cursor-pointer"
+                          className="px-2.5 py-1 border border-hairline text-ink hover:border-accent-border cursor-pointer"
                         >
                           Edit
                         </button>
                         <button
                           type="button"
                           onClick={() => setDeleteTarget(project)}
-                          className="p-1.5 text-[#A4A4A4] hover:text-red-400 cursor-pointer"
+                          className="p-1.5 text-muted hover:text-red-600 dark:hover:text-red-400 cursor-pointer"
                           aria-label={`Delete ${project.title}`}
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -306,23 +308,27 @@ export const AdminProjects: React.FC = () => {
       </div>
 
       {modalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4" role="dialog" aria-modal="true">
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-xs p-4"
+          role="dialog"
+          aria-modal="true"
+        >
           <form
             onSubmit={handleSave}
-            className="w-full max-w-xl max-h-[90vh] overflow-y-auto bg-[#191919] border border-[#282828] p-6 sm:p-8 space-y-5"
+            className="w-full max-w-xl max-h-[90vh] overflow-y-auto bg-surface border border-hairline p-6 sm:p-8 space-y-5"
           >
-            <h2 className="text-xl font-bold text-[#F5F3ED] border-b border-[#282828] pb-3">
+            <h2 className="text-xl font-bold text-ink border-b border-hairline pb-3">
               {editing ? `Edit Project: ${editing.title}` : 'Create Project'}
             </h2>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
               <div className="space-y-1.5 sm:col-span-2">
-                <label className="text-[#A4A4A4]">Client *</label>
+                <label className="text-muted">Client *</label>
                 <select
                   required
                   value={form.clientId}
                   onChange={(e) => setForm((f) => ({ ...f, clientId: e.target.value }))}
-                  className="w-full bg-[#101010] border border-[#282828] px-3 py-2 text-sm text-[#F5F3ED]"
+                  className={fieldClass}
                 >
                   {clients.map((c) => (
                     <option key={c.id} value={c.id}>
@@ -332,21 +338,21 @@ export const AdminProjects: React.FC = () => {
                 </select>
               </div>
               <div className="space-y-1.5 sm:col-span-2">
-                <label className="text-[#A4A4A4]">Project Title *</label>
+                <label className="text-muted">Project Title *</label>
                 <input
                   type="text"
                   required
                   value={form.title}
                   onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))}
-                  className="w-full bg-[#101010] border border-[#282828] px-3 py-2 text-sm text-[#F5F3ED]"
+                  className={fieldClass}
                 />
               </div>
               <div className="space-y-1.5">
-                <label className="text-[#A4A4A4]">Status</label>
+                <label className="text-muted">Status</label>
                 <select
                   value={form.status}
                   onChange={(e) => setForm((f) => ({ ...f, status: e.target.value as ProjectStatus }))}
-                  className="w-full bg-[#101010] border border-[#282828] px-3 py-2 text-sm text-[#F5F3ED]"
+                  className={fieldClass}
                 >
                   {PROJECT_STATUSES.map((st) => (
                     <option key={st} value={st}>
@@ -356,31 +362,31 @@ export const AdminProjects: React.FC = () => {
                 </select>
               </div>
               <div className="space-y-1.5">
-                <label className="text-[#A4A4A4]">Deadline</label>
+                <label className="text-muted">Deadline</label>
                 <input
                   type="date"
                   value={form.deadline}
                   onChange={(e) => setForm((f) => ({ ...f, deadline: e.target.value }))}
-                  className="w-full bg-[#101010] border border-[#282828] px-3 py-2 text-sm text-[#F5F3ED]"
+                  className={fieldClass}
                 />
               </div>
               <div className="space-y-1.5">
-                <label className="text-[#A4A4A4]">Project Value</label>
+                <label className="text-muted">Project Value</label>
                 <input
                   type="number"
                   min="0"
                   step="0.01"
                   value={form.valueInput}
                   onChange={(e) => setForm((f) => ({ ...f, valueInput: e.target.value }))}
-                  className="w-full bg-[#101010] border border-[#282828] px-3 py-2 text-sm font-mono text-[#F5F3ED]"
+                  className={`${fieldClass} font-mono`}
                 />
               </div>
               <div className="space-y-1.5">
-                <label className="text-[#A4A4A4]">Currency</label>
+                <label className="text-muted">Currency</label>
                 <select
                   value={form.currency}
                   onChange={(e) => setForm((f) => ({ ...f, currency: e.target.value as CurrencyCode }))}
-                  className="w-full bg-[#101010] border border-[#282828] px-3 py-2 text-sm text-[#F5F3ED]"
+                  className={fieldClass}
                 >
                   {CURRENCIES.map((cur) => (
                     <option key={cur} value={cur}>
@@ -392,38 +398,38 @@ export const AdminProjects: React.FC = () => {
             </div>
 
             <div className="space-y-1.5 text-xs">
-              <label className="text-[#A4A4A4]">Deliverables Summary</label>
+              <label className="text-muted">Deliverables Summary</label>
               <input
                 type="text"
                 value={form.deliverables}
                 onChange={(e) => setForm((f) => ({ ...f, deliverables: e.target.value }))}
                 placeholder="e.g. Q1 Research Deck, 12 UGC Scripts, 8 Static Concepts"
-                className="w-full bg-[#101010] border border-[#282828] px-3 py-2 text-sm text-[#F5F3ED]"
+                className={fieldClass}
               />
             </div>
 
             <div className="space-y-1.5 text-xs">
-              <label className="text-[#A4A4A4]">Description</label>
+              <label className="text-muted">Description</label>
               <textarea
                 rows={4}
                 value={form.description}
                 onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))}
-                className="w-full bg-[#101010] border border-[#282828] px-3 py-2 text-sm text-[#F5F3ED]"
+                className={fieldClass}
               />
             </div>
 
-            <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#282828]">
+            <div className="flex items-center justify-end gap-3 pt-4 border-t border-hairline">
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="px-4 py-2 border border-[#282828] text-xs text-[#F5F3ED] cursor-pointer"
+                className="px-4 py-2 border border-hairline text-xs text-ink cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={saving}
-                className="px-5 py-2 bg-[#F5C400] text-[#101010] text-xs font-semibold hover:bg-[#FFCF1A] disabled:opacity-50 cursor-pointer"
+                className="px-5 py-2 bg-gold text-obsidian text-xs font-semibold hover:bg-gold-hover disabled:opacity-50 cursor-pointer"
               >
                 {saving ? 'Saving...' : editing ? 'Save Project' : 'Create Project'}
               </button>

@@ -315,6 +315,8 @@ export const AdminPayments: React.FC = () => {
     }
   };
 
+  const fieldClass = 'w-full bg-canvas border border-hairline px-3 py-2 text-sm text-ink focus:border-accent-border focus:outline-none';
+
   return (
     <AdminLayout
       title="Payments & Invoices"
@@ -323,7 +325,7 @@ export const AdminPayments: React.FC = () => {
           <button
             type="button"
             onClick={openNewInvoice}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 border border-[#282828] text-xs font-medium text-[#F5F3ED] hover:border-[#F5C400] cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 border border-hairline text-xs font-medium text-ink hover:border-accent-border cursor-pointer whitespace-nowrap"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>New Invoice</span>
@@ -331,7 +333,7 @@ export const AdminPayments: React.FC = () => {
           <button
             type="button"
             onClick={openNewPayment}
-            className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#F5C400] text-[#101010] text-xs font-semibold hover:bg-[#FFCF1A] cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-4 py-2 bg-gold text-obsidian text-xs font-semibold hover:bg-gold-hover cursor-pointer whitespace-nowrap"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Record Payment</span>
@@ -341,21 +343,21 @@ export const AdminPayments: React.FC = () => {
     >
       {/* Revenue Metrics */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="bg-[#191919] border border-[#282828] p-6 space-y-2">
-          <span className="text-xs text-[#A4A4A4]">Total Revenue Received</span>
-          <p className="text-2xl font-bold font-mono tabular-nums text-[#F5F3ED]">
+        <div className="bg-surface border border-hairline p-6 space-y-2">
+          <span className="text-xs text-muted">Total Revenue Received</span>
+          <p className="text-2xl font-bold font-mono tabular-nums text-ink">
             {formatCurrency(summary.paidTotal, defaultCurrency)}
           </p>
         </div>
-        <div className="bg-[#191919] border border-[#282828] p-6 space-y-2">
-          <span className="text-xs text-[#A4A4A4]">Outstanding Balance</span>
-          <p className="text-2xl font-bold font-mono tabular-nums text-[#F5C400]">
+        <div className="bg-surface border border-hairline p-6 space-y-2">
+          <span className="text-xs text-muted">Outstanding Balance</span>
+          <p className="text-2xl font-bold font-mono tabular-nums text-accent-text">
             {formatCurrency(summary.outstandingTotal, defaultCurrency)}
           </p>
         </div>
-        <div className="bg-[#191919] border border-[#282828] p-6 space-y-2">
-          <span className="text-xs text-[#A4A4A4]">Monthly Revenue (Current Month)</span>
-          <p className="text-2xl font-bold font-mono tabular-nums text-emerald-400">
+        <div className="bg-surface border border-hairline p-6 space-y-2">
+          <span className="text-xs text-muted">Monthly Revenue (Current Month)</span>
+          <p className="text-2xl font-bold font-mono tabular-nums text-emerald-700 dark:text-emerald-400">
             {formatCurrency(summary.monthlyTotal, defaultCurrency)}
           </p>
         </div>
@@ -369,8 +371,8 @@ export const AdminPayments: React.FC = () => {
             onClick={() => setTab('payments')}
             className={`px-4 py-2 text-xs font-medium border cursor-pointer ${
               tab === 'payments'
-                ? 'bg-[#F5C400] text-[#101010] border-[#F5C400]'
-                : 'bg-[#191919] text-[#A4A4A4] border-[#282828]'
+                ? 'bg-gold text-obsidian border-gold font-semibold'
+                : 'bg-surface text-muted border-hairline hover:text-ink'
             }`}
           >
             Payment Records ({filteredPayments.length})
@@ -380,8 +382,8 @@ export const AdminPayments: React.FC = () => {
             onClick={() => setTab('invoices')}
             className={`px-4 py-2 text-xs font-medium border cursor-pointer ${
               tab === 'invoices'
-                ? 'bg-[#F5C400] text-[#101010] border-[#F5C400]'
-                : 'bg-[#191919] text-[#A4A4A4] border-[#282828]'
+                ? 'bg-gold text-obsidian border-gold font-semibold'
+                : 'bg-surface text-muted border-hairline hover:text-ink'
             }`}
           >
             Invoices ({filteredInvoices.length})
@@ -392,7 +394,7 @@ export const AdminPayments: React.FC = () => {
           value={clientFilter}
           onChange={(e) => setClientFilter(e.target.value)}
           aria-label="Filter by client"
-          className="bg-[#191919] border border-[#282828] px-3 py-2 text-xs text-[#F5F3ED] focus:border-[#F5C400] focus:outline-none"
+          className="bg-surface border border-hairline px-3 py-2 text-xs text-ink focus:border-accent-border focus:outline-none"
         >
           <option value="All">All Clients</option>
           {clients.map((c) => (
@@ -404,23 +406,23 @@ export const AdminPayments: React.FC = () => {
       </div>
 
       {/* Table */}
-      <div className="bg-[#191919] border border-[#282828]">
+      <div className="bg-surface border border-hairline">
         {loading ? (
           <div className="p-6 space-y-3">
             {[0, 1, 2].map((n) => (
-              <div key={n} className="h-12 bg-[#101010] animate-pulse" />
+              <div key={n} className="h-12 bg-canvas animate-pulse" />
             ))}
           </div>
         ) : tab === 'payments' ? (
           filteredPayments.length === 0 ? (
-            <div className="p-12 text-center text-sm text-[#A4A4A4]">
+            <div className="p-12 text-center text-sm text-muted">
               No manual payment records yet.
             </div>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead>
-                  <tr className="border-b border-[#282828] text-[#A4A4A4]">
+                  <tr className="border-b border-hairline text-muted">
                     <th className="py-3 px-4 font-medium">Client</th>
                     <th className="py-3 px-4 font-medium">Method / Reference</th>
                     <th className="py-3 px-4 font-medium">Status</th>
@@ -429,18 +431,18 @@ export const AdminPayments: React.FC = () => {
                     <th className="py-3 px-4 font-medium text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#262626]">
+                <tbody className="divide-y divide-subtle">
                   {filteredPayments.map((pay) => (
-                    <tr key={pay.id} className="hover:bg-[#202020]">
-                      <td className="py-3 px-4 font-semibold text-[#F5F3ED]">
+                    <tr key={pay.id} className="hover:bg-hover-row">
+                      <td className="py-3 px-4 font-semibold text-ink">
                         <div>{pay.clientName}</div>
                         {pay.invoiceNumber && (
-                          <div className="text-[11px] font-mono text-[#A4A4A4]">
+                          <div className="text-[11px] font-mono text-muted">
                             {pay.invoiceNumber}
                           </div>
                         )}
                       </td>
-                      <td className="py-3 px-4 text-[#A4A4A4]">
+                      <td className="py-3 px-4 text-muted">
                         <div>{pay.paymentMethod}</div>
                         {pay.reference && <div className="text-[11px] font-mono">{pay.reference}</div>}
                       </td>
@@ -448,19 +450,19 @@ export const AdminPayments: React.FC = () => {
                         <span
                           className={
                             pay.status === 'Paid'
-                              ? 'text-emerald-400 font-medium'
+                              ? 'text-emerald-700 dark:text-emerald-400 font-medium'
                               : pay.status === 'Overdue'
-                                ? 'text-red-400 font-medium'
-                                : 'text-[#F5C400] font-medium'
+                                ? 'text-red-600 dark:text-red-400 font-medium'
+                                : 'text-accent-text font-medium'
                           }
                         >
                           {pay.status}
                         </span>
                       </td>
-                      <td className="py-3 px-4 font-mono tabular-nums text-[#A4A4A4]">
+                      <td className="py-3 px-4 font-mono tabular-nums text-muted">
                         {pay.paymentDate || '—'}
                       </td>
-                      <td className="py-3 px-4 text-right font-mono tabular-nums text-[#F5F3ED]">
+                      <td className="py-3 px-4 text-right font-mono tabular-nums text-ink">
                         {formatCurrency(pay.amountCents, pay.currency)}
                       </td>
                       <td className="py-3 px-4 text-right">
@@ -468,7 +470,7 @@ export const AdminPayments: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => openEditPayment(pay)}
-                            className="px-2.5 py-1 border border-[#282828] text-[#F5F3ED] hover:border-[#F5C400] cursor-pointer"
+                            className="px-2.5 py-1 border border-hairline text-ink hover:border-accent-border cursor-pointer"
                           >
                             Edit
                           </button>
@@ -481,7 +483,7 @@ export const AdminPayments: React.FC = () => {
                                 label: `${pay.clientName} (${formatCurrency(pay.amountCents, pay.currency)})`,
                               })
                             }
-                            className="p-1.5 text-[#A4A4A4] hover:text-red-400 cursor-pointer"
+                            className="p-1.5 text-muted hover:text-red-600 dark:hover:text-red-400 cursor-pointer"
                             aria-label="Delete payment"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
@@ -495,14 +497,12 @@ export const AdminPayments: React.FC = () => {
             </div>
           )
         ) : filteredInvoices.length === 0 ? (
-          <div className="p-12 text-center text-sm text-[#A4A4A4]">
-            No invoices recorded yet.
-          </div>
+          <div className="p-12 text-center text-sm text-muted">No invoices recorded yet.</div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-[#282828] text-[#A4A4A4]">
+                <tr className="border-b border-hairline text-muted">
                   <th className="py-3 px-4 font-medium">Invoice #</th>
                   <th className="py-3 px-4 font-medium">Client</th>
                   <th className="py-3 px-4 font-medium">Status</th>
@@ -511,30 +511,30 @@ export const AdminPayments: React.FC = () => {
                   <th className="py-3 px-4 font-medium text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#262626]">
+              <tbody className="divide-y divide-subtle">
                 {filteredInvoices.map((inv) => (
-                  <tr key={inv.id} className="hover:bg-[#202020]">
-                    <td className="py-3 px-4 font-mono font-semibold text-[#F5C400]">
+                  <tr key={inv.id} className="hover:bg-hover-row">
+                    <td className="py-3 px-4 font-mono font-semibold text-accent-text">
                       {inv.invoiceNumber}
                     </td>
-                    <td className="py-3 px-4 text-[#F5F3ED]">{inv.clientName}</td>
+                    <td className="py-3 px-4 text-ink">{inv.clientName}</td>
                     <td className="py-3 px-4">
                       <span
                         className={
                           inv.status === 'Paid'
-                            ? 'text-emerald-400 font-medium'
+                            ? 'text-emerald-700 dark:text-emerald-400 font-medium'
                             : inv.status === 'Overdue'
-                              ? 'text-red-400 font-medium'
-                              : 'text-[#F5C400] font-medium'
+                              ? 'text-red-600 dark:text-red-400 font-medium'
+                              : 'text-accent-text font-medium'
                         }
                       >
                         {inv.status}
                       </span>
                     </td>
-                    <td className="py-3 px-4 font-mono tabular-nums text-[#A4A4A4]">
+                    <td className="py-3 px-4 font-mono tabular-nums text-muted">
                       {inv.issueDate} → {inv.dueDate || '—'}
                     </td>
-                    <td className="py-3 px-4 text-right font-mono tabular-nums text-[#F5F3ED]">
+                    <td className="py-3 px-4 text-right font-mono tabular-nums text-ink">
                       {formatCurrency(inv.amountCents, inv.currency)}
                     </td>
                     <td className="py-3 px-4 text-right">
@@ -542,7 +542,7 @@ export const AdminPayments: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => openEditInvoice(inv)}
-                          className="px-2.5 py-1 border border-[#282828] text-[#F5F3ED] hover:border-[#F5C400] cursor-pointer"
+                          className="px-2.5 py-1 border border-hairline text-ink hover:border-accent-border cursor-pointer"
                         >
                           Edit
                         </button>
@@ -555,7 +555,7 @@ export const AdminPayments: React.FC = () => {
                               label: inv.invoiceNumber,
                             })
                           }
-                          className="p-1.5 text-[#A4A4A4] hover:text-red-400 cursor-pointer"
+                          className="p-1.5 text-muted hover:text-red-600 dark:hover:text-red-400 cursor-pointer"
                           aria-label={`Delete invoice ${inv.invoiceNumber}`}
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -572,23 +572,27 @@ export const AdminPayments: React.FC = () => {
 
       {/* Payment Modal */}
       {paymentModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4" role="dialog" aria-modal="true">
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-xs p-4"
+          role="dialog"
+          aria-modal="true"
+        >
           <form
             onSubmit={handleSavePayment}
-            className="w-full max-w-xl max-h-[90vh] overflow-y-auto bg-[#191919] border border-[#282828] p-6 sm:p-8 space-y-5"
+            className="w-full max-w-xl max-h-[90vh] overflow-y-auto bg-surface border border-hairline p-6 sm:p-8 space-y-5"
           >
-            <h2 className="text-xl font-bold text-[#F5F3ED] border-b border-[#282828] pb-3">
+            <h2 className="text-xl font-bold text-ink border-b border-hairline pb-3">
               {editingPayment ? 'Edit Payment Record' : 'Record Manual Payment'}
             </h2>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
               <div className="space-y-1.5">
-                <label className="text-[#A4A4A4]">Client *</label>
+                <label className="text-muted">Client *</label>
                 <select
                   required
                   value={payForm.clientId}
                   onChange={(e) => setPayForm((f) => ({ ...f, clientId: e.target.value }))}
-                  className="w-full bg-[#101010] border border-[#282828] px-3 py-2 text-sm text-[#F5F3ED]"
+                  className={fieldClass}
                 >
                   {clients.map((c) => (
                     <option key={c.id} value={c.id}>
@@ -599,11 +603,11 @@ export const AdminPayments: React.FC = () => {
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-[#A4A4A4]">Associated Project (Optional)</label>
+                <label className="text-muted">Associated Project (Optional)</label>
                 <select
                   value={payForm.projectId}
                   onChange={(e) => setPayForm((f) => ({ ...f, projectId: e.target.value }))}
-                  className="w-full bg-[#101010] border border-[#282828] px-3 py-2 text-sm text-[#F5F3ED]"
+                  className={fieldClass}
                 >
                   <option value="">None</option>
                   {projects
@@ -617,7 +621,7 @@ export const AdminPayments: React.FC = () => {
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-[#A4A4A4]">Amount *</label>
+                <label className="text-muted">Amount *</label>
                 <input
                   type="number"
                   required
@@ -625,16 +629,16 @@ export const AdminPayments: React.FC = () => {
                   step="0.01"
                   value={payForm.amountInput}
                   onChange={(e) => setPayForm((f) => ({ ...f, amountInput: e.target.value }))}
-                  className="w-full bg-[#101010] border border-[#282828] px-3 py-2 text-sm font-mono text-[#F5F3ED]"
+                  className={`${fieldClass} font-mono`}
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-[#A4A4A4]">Currency</label>
+                <label className="text-muted">Currency</label>
                 <select
                   value={payForm.currency}
                   onChange={(e) => setPayForm((f) => ({ ...f, currency: e.target.value as CurrencyCode }))}
-                  className="w-full bg-[#101010] border border-[#282828] px-3 py-2 text-sm text-[#F5F3ED]"
+                  className={fieldClass}
                 >
                   {CURRENCIES.map((cur) => (
                     <option key={cur} value={cur}>
@@ -645,22 +649,22 @@ export const AdminPayments: React.FC = () => {
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-[#A4A4A4]">Payment Date *</label>
+                <label className="text-muted">Payment Date *</label>
                 <input
                   type="date"
                   required
                   value={payForm.paymentDate}
                   onChange={(e) => setPayForm((f) => ({ ...f, paymentDate: e.target.value }))}
-                  className="w-full bg-[#101010] border border-[#282828] px-3 py-2 text-sm text-[#F5F3ED]"
+                  className={fieldClass}
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-[#A4A4A4]">Status</label>
+                <label className="text-muted">Status</label>
                 <select
                   value={payForm.status}
                   onChange={(e) => setPayForm((f) => ({ ...f, status: e.target.value as PaymentStatus }))}
-                  className="w-full bg-[#101010] border border-[#282828] px-3 py-2 text-sm text-[#F5F3ED]"
+                  className={fieldClass}
                 >
                   {PAYMENT_STATUSES.map((st) => (
                     <option key={st} value={st}>
@@ -671,13 +675,13 @@ export const AdminPayments: React.FC = () => {
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-[#A4A4A4]">Payment Method</label>
+                <label className="text-muted">Payment Method</label>
                 <select
                   value={payForm.paymentMethod}
                   onChange={(e) =>
                     setPayForm((f) => ({ ...f, paymentMethod: e.target.value as PaymentMethod }))
                   }
-                  className="w-full bg-[#101010] border border-[#282828] px-3 py-2 text-sm text-[#F5F3ED]"
+                  className={fieldClass}
                 >
                   {PAYMENT_METHODS.map((m) => (
                     <option key={m} value={m}>
@@ -688,50 +692,50 @@ export const AdminPayments: React.FC = () => {
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-[#A4A4A4]">Payment Reference</label>
+                <label className="text-muted">Payment Reference</label>
                 <input
                   type="text"
                   value={payForm.reference}
                   onChange={(e) => setPayForm((f) => ({ ...f, reference: e.target.value }))}
                   placeholder="Wire # / ACH Trace"
-                  className="w-full bg-[#101010] border border-[#282828] px-3 py-2 text-sm text-[#F5F3ED]"
+                  className={fieldClass}
                 />
               </div>
 
               <div className="space-y-1.5 sm:col-span-2">
-                <label className="text-[#A4A4A4]">Invoice Number (Optional)</label>
+                <label className="text-muted">Invoice Number (Optional)</label>
                 <input
                   type="text"
                   value={payForm.invoiceNumber}
                   onChange={(e) => setPayForm((f) => ({ ...f, invoiceNumber: e.target.value }))}
                   placeholder="G5-2026-001"
-                  className="w-full bg-[#101010] border border-[#282828] px-3 py-2 text-sm text-[#F5F3ED]"
+                  className={fieldClass}
                 />
               </div>
             </div>
 
             <div className="space-y-1.5 text-xs">
-              <label className="text-[#A4A4A4]">Notes</label>
+              <label className="text-muted">Notes</label>
               <textarea
                 rows={3}
                 value={payForm.notes}
                 onChange={(e) => setPayForm((f) => ({ ...f, notes: e.target.value }))}
-                className="w-full bg-[#101010] border border-[#282828] px-3 py-2 text-sm text-[#F5F3ED]"
+                className={fieldClass}
               />
             </div>
 
-            <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#282828]">
+            <div className="flex items-center justify-end gap-3 pt-4 border-t border-hairline">
               <button
                 type="button"
                 onClick={() => setPaymentModalOpen(false)}
-                className="px-4 py-2 border border-[#282828] text-xs text-[#F5F3ED] cursor-pointer"
+                className="px-4 py-2 border border-hairline text-xs text-ink cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={saving}
-                className="px-5 py-2 bg-[#F5C400] text-[#101010] text-xs font-semibold hover:bg-[#FFCF1A] disabled:opacity-50 cursor-pointer"
+                className="px-5 py-2 bg-gold text-obsidian text-xs font-semibold hover:bg-gold-hover disabled:opacity-50 cursor-pointer"
               >
                 {saving ? 'Saving...' : 'Save Payment'}
               </button>
@@ -742,33 +746,37 @@ export const AdminPayments: React.FC = () => {
 
       {/* Invoice Modal */}
       {invoiceModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4" role="dialog" aria-modal="true">
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-xs p-4"
+          role="dialog"
+          aria-modal="true"
+        >
           <form
             onSubmit={handleSaveInvoice}
-            className="w-full max-w-xl max-h-[90vh] overflow-y-auto bg-[#191919] border border-[#282828] p-6 sm:p-8 space-y-5"
+            className="w-full max-w-xl max-h-[90vh] overflow-y-auto bg-surface border border-hairline p-6 sm:p-8 space-y-5"
           >
-            <h2 className="text-xl font-bold text-[#F5F3ED] border-b border-[#282828] pb-3">
+            <h2 className="text-xl font-bold text-ink border-b border-hairline pb-3">
               {editingInvoice ? `Edit Invoice: ${editingInvoice.invoiceNumber}` : 'Create Manual Invoice'}
             </h2>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
               <div className="space-y-1.5">
-                <label className="text-[#A4A4A4]">Invoice Number *</label>
+                <label className="text-muted">Invoice Number *</label>
                 <input
                   type="text"
                   required
                   value={invForm.invoiceNumber}
                   onChange={(e) => setInvForm((f) => ({ ...f, invoiceNumber: e.target.value }))}
-                  className="w-full bg-[#101010] border border-[#282828] px-3 py-2 text-sm font-mono text-[#F5F3ED]"
+                  className={`${fieldClass} font-mono`}
                 />
               </div>
               <div className="space-y-1.5">
-                <label className="text-[#A4A4A4]">Client *</label>
+                <label className="text-muted">Client *</label>
                 <select
                   required
                   value={invForm.clientId}
                   onChange={(e) => setInvForm((f) => ({ ...f, clientId: e.target.value }))}
-                  className="w-full bg-[#101010] border border-[#282828] px-3 py-2 text-sm text-[#F5F3ED]"
+                  className={fieldClass}
                 >
                   {clients.map((c) => (
                     <option key={c.id} value={c.id}>
@@ -778,7 +786,7 @@ export const AdminPayments: React.FC = () => {
                 </select>
               </div>
               <div className="space-y-1.5">
-                <label className="text-[#A4A4A4]">Amount *</label>
+                <label className="text-muted">Amount *</label>
                 <input
                   type="number"
                   required
@@ -786,15 +794,15 @@ export const AdminPayments: React.FC = () => {
                   step="0.01"
                   value={invForm.amountInput}
                   onChange={(e) => setInvForm((f) => ({ ...f, amountInput: e.target.value }))}
-                  className="w-full bg-[#101010] border border-[#282828] px-3 py-2 text-sm font-mono text-[#F5F3ED]"
+                  className={`${fieldClass} font-mono`}
                 />
               </div>
               <div className="space-y-1.5">
-                <label className="text-[#A4A4A4]">Currency</label>
+                <label className="text-muted">Currency</label>
                 <select
                   value={invForm.currency}
                   onChange={(e) => setInvForm((f) => ({ ...f, currency: e.target.value as CurrencyCode }))}
-                  className="w-full bg-[#101010] border border-[#282828] px-3 py-2 text-sm text-[#F5F3ED]"
+                  className={fieldClass}
                 >
                   {CURRENCIES.map((cur) => (
                     <option key={cur} value={cur}>
@@ -804,31 +812,31 @@ export const AdminPayments: React.FC = () => {
                 </select>
               </div>
               <div className="space-y-1.5">
-                <label className="text-[#A4A4A4]">Issue Date *</label>
+                <label className="text-muted">Issue Date *</label>
                 <input
                   type="date"
                   required
                   value={invForm.issueDate}
                   onChange={(e) => setInvForm((f) => ({ ...f, issueDate: e.target.value }))}
-                  className="w-full bg-[#101010] border border-[#282828] px-3 py-2 text-sm text-[#F5F3ED]"
+                  className={fieldClass}
                 />
               </div>
               <div className="space-y-1.5">
-                <label className="text-[#A4A4A4]">Due Date *</label>
+                <label className="text-muted">Due Date *</label>
                 <input
                   type="date"
                   required
                   value={invForm.dueDate}
                   onChange={(e) => setInvForm((f) => ({ ...f, dueDate: e.target.value }))}
-                  className="w-full bg-[#101010] border border-[#282828] px-3 py-2 text-sm text-[#F5F3ED]"
+                  className={fieldClass}
                 />
               </div>
               <div className="space-y-1.5 sm:col-span-2">
-                <label className="text-[#A4A4A4]">Status</label>
+                <label className="text-muted">Status</label>
                 <select
                   value={invForm.status}
                   onChange={(e) => setInvForm((f) => ({ ...f, status: e.target.value as InvoiceStatus }))}
-                  className="w-full bg-[#101010] border border-[#282828] px-3 py-2 text-sm text-[#F5F3ED]"
+                  className={fieldClass}
                 >
                   {INVOICE_STATUSES.map((st) => (
                     <option key={st} value={st}>
@@ -840,27 +848,27 @@ export const AdminPayments: React.FC = () => {
             </div>
 
             <div className="space-y-1.5 text-xs">
-              <label className="text-[#A4A4A4]">Line Items Summary</label>
+              <label className="text-muted">Line Items Summary</label>
               <textarea
                 rows={3}
                 value={invForm.lineItemsSummary}
                 onChange={(e) => setInvForm((f) => ({ ...f, lineItemsSummary: e.target.value }))}
-                className="w-full bg-[#101010] border border-[#282828] px-3 py-2 text-sm text-[#F5F3ED]"
+                className={fieldClass}
               />
             </div>
 
-            <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#282828]">
+            <div className="flex items-center justify-end gap-3 pt-4 border-t border-hairline">
               <button
                 type="button"
                 onClick={() => setInvoiceModalOpen(false)}
-                className="px-4 py-2 border border-[#282828] text-xs text-[#F5F3ED] cursor-pointer"
+                className="px-4 py-2 border border-hairline text-xs text-ink cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={saving}
-                className="px-5 py-2 bg-[#F5C400] text-[#101010] text-xs font-semibold hover:bg-[#FFCF1A] disabled:opacity-50 cursor-pointer"
+                className="px-5 py-2 bg-gold text-obsidian text-xs font-semibold hover:bg-gold-hover disabled:opacity-50 cursor-pointer"
               >
                 {saving ? 'Saving...' : 'Save Invoice'}
               </button>

@@ -43,20 +43,20 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
             role="status"
             className={`pointer-events-auto flex items-start gap-3 px-4 py-3.5 border text-sm shadow-lg transition-all ${
               toast.type === 'success'
-                ? 'bg-[#191919] border-[#F5C400]/50 text-[#F5F3ED]'
-                : 'bg-[#191919] border-red-500/60 text-[#F5F3ED]'
+                ? 'bg-surface-elevated dark:bg-surface border-accent-border/60 text-ink'
+                : 'bg-surface-elevated dark:bg-surface border-red-500/60 text-ink'
             }`}
           >
             {toast.type === 'success' ? (
-              <CheckCircle2 className="w-4 h-4 text-[#F5C400] shrink-0 mt-0.5" />
+              <CheckCircle2 className="w-4 h-4 text-accent-text shrink-0 mt-0.5" />
             ) : (
-              <AlertCircle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
+              <AlertCircle className="w-4 h-4 text-red-600 dark:text-red-400 shrink-0 mt-0.5" />
             )}
             <span className="flex-1 leading-snug">{toast.message}</span>
             <button
               type="button"
               onClick={() => dismiss(toast.id)}
-              className="text-[#A4A4A4] hover:text-[#F5F3ED] shrink-0"
+              className="text-muted hover:text-ink shrink-0 cursor-pointer"
               aria-label="Dismiss notification"
             >
               <X className="w-4 h-4" />

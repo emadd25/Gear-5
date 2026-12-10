@@ -172,7 +172,7 @@ export const AdminOverview: React.FC = () => {
           type="button"
           onClick={() => void loadAll()}
           disabled={loading}
-          className="inline-flex items-center gap-2 px-3.5 py-2 border border-[#282828] text-xs font-medium text-[#F5F3ED] hover:border-[#F5C400] transition-colors cursor-pointer whitespace-nowrap"
+          className="inline-flex items-center gap-2 px-3.5 py-2 border border-hairline text-xs font-medium text-ink hover:border-accent-border transition-colors cursor-pointer whitespace-nowrap"
         >
           <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
           <span>Refresh</span>
@@ -180,13 +180,13 @@ export const AdminOverview: React.FC = () => {
       }
     >
       {!isSeeded && (
-        <div className="bg-[#191919] border border-[#F5C400]/50 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="bg-surface border border-accent-border/50 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
-            <p className="text-sm font-semibold text-[#F5F3ED] flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-[#F5C400]" />
+            <p className="text-sm font-semibold text-ink flex items-center gap-2">
+              <Sparkles className="w-4 h-4 text-accent-text" />
               <span>Initialize Editable Public Website Content in Firestore</span>
             </p>
-            <p className="text-xs text-[#A4A4A4]">
+            <p className="text-xs text-muted">
               Save the default Gear 5 homepage copy, 5 services, settings, and demonstration portfolio items to Firestore so you can customize them live.
             </p>
           </div>
@@ -194,7 +194,7 @@ export const AdminOverview: React.FC = () => {
             type="button"
             onClick={() => void handleSeedDefaults()}
             disabled={seeding}
-            className="px-4 py-2.5 bg-[#F5C400] text-[#101010] text-xs font-semibold hover:bg-[#FFCF1A] transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50"
+            className="px-4 py-2.5 bg-gold text-obsidian text-xs font-semibold hover:bg-gold-hover transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50"
           >
             {seeding ? 'Initializing...' : 'Initialize CMS Defaults'}
           </button>
@@ -205,7 +205,7 @@ export const AdminOverview: React.FC = () => {
       {loading ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {Array.from({ length: 9 }).map((_, idx) => (
-            <div key={idx} className="h-28 bg-[#191919] border border-[#282828] animate-pulse" />
+            <div key={idx} className="h-28 bg-surface border border-hairline animate-pulse" />
           ))}
         </div>
       ) : (
@@ -214,14 +214,14 @@ export const AdminOverview: React.FC = () => {
             <Link
               key={kpi.label}
               to={kpi.href}
-              className="group bg-[#191919] border border-[#282828] hover:border-[#F5C400]/60 p-6 flex flex-col justify-between transition-colors"
+              className="group bg-surface border border-hairline hover:border-accent-border/70 p-6 flex flex-col justify-between transition-colors"
             >
-              <span className="text-xs font-medium text-[#A4A4A4]">{kpi.label}</span>
+              <span className="text-xs font-medium text-muted">{kpi.label}</span>
               <div className="pt-3 flex items-baseline justify-between gap-2">
-                <span className="text-2xl lg:text-3xl font-bold font-mono tabular-nums text-[#F5F3ED]">
+                <span className="text-2xl lg:text-3xl font-bold font-mono tabular-nums text-ink">
                   {kpi.value}
                 </span>
-                <ArrowRight className="w-4 h-4 text-[#A4A4A4] group-hover:text-[#F5C400] transition-colors" />
+                <ArrowRight className="w-4 h-4 text-muted group-hover:text-accent-text transition-colors" />
               </div>
             </Link>
           ))}
@@ -230,10 +230,10 @@ export const AdminOverview: React.FC = () => {
 
       {/* Pipeline Chart & Recent Activity */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-6 bg-[#191919] border border-[#282828] p-6 space-y-5">
-          <div className="flex items-center justify-between border-b border-[#262626] pb-3">
-            <h2 className="text-sm font-bold text-[#F5F3ED]">Lead Pipeline Breakdown</h2>
-            <Link to="/admin/leads" className="text-xs text-[#F5C400] hover:underline">
+        <div className="lg:col-span-6 bg-surface border border-hairline p-6 space-y-5">
+          <div className="flex items-center justify-between border-b border-subtle pb-3">
+            <h2 className="text-sm font-bold text-ink">Lead Pipeline Breakdown</h2>
+            <Link to="/admin/leads" className="text-xs text-accent-text hover:underline">
               Manage Leads
             </Link>
           </div>
@@ -241,12 +241,12 @@ export const AdminOverview: React.FC = () => {
             {leadPipelineCounts.map((row) => (
               <div key={row.status} className="space-y-1.5">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="text-[#F5F3ED]">{row.status}</span>
-                  <span className="font-mono tabular-nums text-[#A4A4A4]">{row.count}</span>
+                  <span className="text-ink">{row.status}</span>
+                  <span className="font-mono tabular-nums text-muted">{row.count}</span>
                 </div>
-                <div className="h-2 bg-[#101010] border border-[#262626] overflow-hidden">
+                <div className="h-2 bg-canvas border border-subtle overflow-hidden">
                   <div
-                    className="h-full bg-[#F5C400] transition-all duration-300"
+                    className="h-full bg-gold transition-all duration-300"
                     style={{ width: `${row.count === 0 ? 0 : Math.max(4, row.pct)}%` }}
                   />
                 </div>
@@ -255,26 +255,29 @@ export const AdminOverview: React.FC = () => {
           </div>
         </div>
 
-        <div className="lg:col-span-6 bg-[#191919] border border-[#282828] p-6 space-y-5">
-          <div className="flex items-center justify-between border-b border-[#262626] pb-3">
-            <h2 className="text-sm font-bold text-[#F5F3ED]">Recent Administrative Activity</h2>
-            <span className="text-xs text-[#A4A4A4] tabular-nums">{logs.length} events</span>
+        <div className="lg:col-span-6 bg-surface border border-hairline p-6 space-y-5">
+          <div className="flex items-center justify-between border-b border-subtle pb-3">
+            <h2 className="text-sm font-bold text-ink">Recent Administrative Activity</h2>
+            <span className="text-xs text-muted tabular-nums">{logs.length} events</span>
           </div>
           {logs.length === 0 ? (
-            <p className="text-sm text-[#A4A4A4] py-8 text-center">
+            <p className="text-sm text-muted py-8 text-center">
               Administrative actions will appear here as your team updates leads, clients, payments, or site content.
             </p>
           ) : (
-            <ul className="divide-y divide-[#262626]">
+            <ul className="divide-y divide-subtle">
               {logs.slice(0, 7).map((item) => (
-                <li key={item.id} className="py-3 first:pt-0 last:pb-0 flex items-start justify-between gap-4 text-xs">
+                <li
+                  key={item.id}
+                  className="py-3 first:pt-0 last:pb-0 flex items-start justify-between gap-4 text-xs"
+                >
                   <div className="space-y-0.5 min-w-0">
-                    <p className="text-[#F5F3ED] font-medium truncate">{item.summary}</p>
-                    <p className="text-[#A4A4A4] truncate">
+                    <p className="text-ink font-medium truncate">{item.summary}</p>
+                    <p className="text-muted truncate">
                       {item.action} · {item.actorEmail}
                     </p>
                   </div>
-                  <span className="text-[#A4A4A4] font-mono tabular-nums shrink-0">
+                  <span className="text-muted font-mono tabular-nums shrink-0">
                     {formatTimestamp(item.createdAt)}
                   </span>
                 </li>
@@ -285,23 +288,23 @@ export const AdminOverview: React.FC = () => {
       </div>
 
       {/* Recent Enquiries */}
-      <div className="bg-[#191919] border border-[#282828] p-6 space-y-4">
-        <div className="flex items-center justify-between border-b border-[#262626] pb-3">
-          <h2 className="text-sm font-bold text-[#F5F3ED]">Recent Enquiries</h2>
-          <Link to="/admin/leads" className="text-xs text-[#F5C400] hover:underline">
+      <div className="bg-surface border border-hairline p-6 space-y-4">
+        <div className="flex items-center justify-between border-b border-subtle pb-3">
+          <h2 className="text-sm font-bold text-ink">Recent Enquiries</h2>
+          <Link to="/admin/leads" className="text-xs text-accent-text hover:underline">
             View all leads
           </Link>
         </div>
 
         {leads.length === 0 ? (
-          <p className="text-sm text-[#A4A4A4] py-8 text-center">
+          <p className="text-sm text-muted py-8 text-center">
             No enquiries submitted yet. Enquiries from the public Contact page will appear here immediately.
           </p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-[#262626] text-[#A4A4A4]">
+                <tr className="border-b border-subtle text-muted">
                   <th className="py-2.5 pr-4 font-medium">Brand</th>
                   <th className="py-2.5 pr-4 font-medium">Contact</th>
                   <th className="py-2.5 pr-4 font-medium">Service</th>
@@ -309,16 +312,16 @@ export const AdminOverview: React.FC = () => {
                   <th className="py-2.5 font-medium text-right">Submitted</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#262626]">
+              <tbody className="divide-y divide-subtle">
                 {leads.slice(0, 6).map((lead) => (
-                  <tr key={lead.id} className="hover:bg-[#202020]">
-                    <td className="py-3 pr-4 font-medium text-[#F5F3ED]">{lead.brand}</td>
-                    <td className="py-3 pr-4 text-[#A4A4A4]">
+                  <tr key={lead.id} className="hover:bg-hover-row">
+                    <td className="py-3 pr-4 font-medium text-ink">{lead.brand}</td>
+                    <td className="py-3 pr-4 text-muted">
                       {lead.name} · {lead.email}
                     </td>
-                    <td className="py-3 pr-4 text-[#A4A4A4]">{lead.requestedService}</td>
-                    <td className="py-3 pr-4 text-[#F5C400]">{lead.status}</td>
-                    <td className="py-3 text-right font-mono tabular-nums text-[#A4A4A4]">
+                    <td className="py-3 pr-4 text-muted">{lead.requestedService}</td>
+                    <td className="py-3 pr-4 text-accent-text font-medium">{lead.status}</td>
+                    <td className="py-3 text-right font-mono tabular-nums text-muted">
                       {formatTimestamp(lead.createdAt)}
                     </td>
                   </tr>

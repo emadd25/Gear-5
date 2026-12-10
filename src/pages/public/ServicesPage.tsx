@@ -4,6 +4,7 @@ import { Check, ArrowRight } from 'lucide-react';
 import { PublicLayout } from '../../components/layout/PublicLayout';
 import { DiscoveryCallButton } from '../../components/ui/DiscoveryCallButton';
 import { Reveal } from '../../components/ui/Reveal';
+import { ThemeToggle } from '../../components/ui/ThemeToggle';
 import { useSiteData } from '../../context/SiteDataContext';
 import { usePageMeta } from '../../lib/seo';
 
@@ -32,15 +33,18 @@ export const ServicesPage: React.FC = () => {
 
   return (
     <PublicLayout>
-      <section className="border-b border-[#242424] bg-[#101010] py-20 lg:py-24">
+      <section className="border-b border-subtle bg-canvas py-14 lg:py-20 transition-colors duration-300">
         <div className="max-w-7xl mx-auto px-6 space-y-6">
-          <p className="text-xs font-medium tracking-widest uppercase text-[#F5C400]">
-            Services
-          </p>
-          <h1 className="text-4xl lg:text-5xl font-bold tracking-tight text-[#F5F3ED] max-w-3xl leading-[1.08]">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-subtle pb-4">
+            <p className="text-xs font-medium tracking-widest uppercase text-accent-text">
+              Services
+            </p>
+            <ThemeToggle />
+          </div>
+          <h1 className="text-4xl lg:text-5xl font-bold tracking-tight text-ink max-w-3xl leading-[1.08]">
             Specialist Creative Strategy Built for Scaling Beauty Brands
           </h1>
-          <p className="text-base lg:text-lg text-[#A4A4A4] max-w-2xl leading-relaxed">
+          <p className="text-base lg:text-lg text-muted max-w-2xl leading-relaxed">
             Whether you need a foundational research sprint, high-converting UGC and video scripts, or an ongoing strategic partner, every engagement is designed around beauty consumer psychology and commercial scale.
           </p>
 
@@ -54,8 +58,8 @@ export const ServicesPage: React.FC = () => {
                   to={`/services/${service.slug}`}
                   className={`px-4 py-2 text-xs font-medium border transition-colors whitespace-nowrap shrink-0 ${
                     isSelected
-                      ? 'bg-[#F5C400] text-[#101010] border-[#F5C400]'
-                      : 'bg-[#191919] text-[#F5F3ED] border-[#282828] hover:border-[#F5C400]'
+                      ? 'bg-gold text-obsidian border-gold font-semibold'
+                      : 'bg-surface text-ink border-hairline hover:border-accent-border'
                   }`}
                 >
                   {service.number}. {service.title}
@@ -66,7 +70,7 @@ export const ServicesPage: React.FC = () => {
         </div>
       </section>
 
-      <section className="bg-[#101010]">
+      <section className="bg-canvas transition-colors duration-300">
         <div className="max-w-7xl mx-auto px-6 py-16 lg:py-20 space-y-12">
           {services.map((service) => {
             const isHighlighted = slug === service.slug;
@@ -76,19 +80,17 @@ export const ServicesPage: React.FC = () => {
                   id={`service-${service.slug}`}
                   className={`scroll-mt-24 border p-8 lg:p-12 transition-colors ${
                     isHighlighted
-                      ? 'bg-[#191919] border-[#F5C400]'
-                      : 'bg-[#191919] border-[#282828]'
+                      ? 'bg-surface-elevated dark:bg-surface border-accent-border'
+                      : 'bg-surface border-hairline'
                   }`}
                 >
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
                     <div className="lg:col-span-5 space-y-5">
-                      <span className="font-mono text-xs text-[#F5C400] tracking-wider block">
+                      <span className="font-mono text-xs text-accent-text tracking-wider block">
                         Service {service.number}
                       </span>
-                      <h2 className="text-2xl lg:text-3xl font-bold text-[#F5F3ED]">
-                        {service.title}
-                      </h2>
-                      <p className="text-base text-[#A4A4A4] leading-relaxed">
+                      <h2 className="text-2xl lg:text-3xl font-bold text-ink">{service.title}</h2>
+                      <p className="text-base text-muted leading-relaxed">
                         {service.fullDescription}
                       </p>
                       <div className="pt-4">
@@ -99,37 +101,33 @@ export const ServicesPage: React.FC = () => {
                       </div>
                     </div>
 
-                    <div className="lg:col-span-7 space-y-8 border-t lg:border-t-0 lg:border-l border-[#282828] pt-8 lg:pt-0 lg:pl-10">
+                    <div className="lg:col-span-7 space-y-8 border-t lg:border-t-0 lg:border-l border-hairline pt-8 lg:pt-0 lg:pl-10">
                       <div>
-                        <h3 className="text-xs font-semibold tracking-wider uppercase text-[#F5C400] mb-4">
+                        <h3 className="text-xs font-semibold tracking-wider uppercase text-accent-text mb-4">
                           What Is Included
                         </h3>
                         <ul className="space-y-3">
                           {service.includedItems.map((item) => (
-                            <li key={item} className="flex items-start gap-3 text-sm sm:text-base text-[#F5F3ED]">
-                              <Check className="w-4 h-4 text-[#F5C400] shrink-0 mt-1" />
+                            <li key={item} className="flex items-start gap-3 text-sm sm:text-base text-ink">
+                              <Check className="w-4 h-4 text-accent-text shrink-0 mt-1" />
                               <span>{item}</span>
                             </li>
                           ))}
                         </ul>
                       </div>
 
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-6 border-t border-[#282828]">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-6 border-t border-hairline">
                         <div className="space-y-2">
-                          <h3 className="text-xs font-semibold tracking-wider uppercase text-[#A4A4A4]">
+                          <h3 className="text-xs font-semibold tracking-wider uppercase text-muted">
                             Who It Is Suitable For
                           </h3>
-                          <p className="text-sm text-[#F5F3ED] leading-relaxed">
-                            {service.suitableFor}
-                          </p>
+                          <p className="text-sm text-ink leading-relaxed">{service.suitableFor}</p>
                         </div>
                         <div className="space-y-2">
-                          <h3 className="text-xs font-semibold tracking-wider uppercase text-[#A4A4A4]">
+                          <h3 className="text-xs font-semibold tracking-wider uppercase text-muted">
                             Business Value
                           </h3>
-                          <p className="text-sm text-[#F5F3ED] leading-relaxed">
-                            {service.businessValue}
-                          </p>
+                          <p className="text-sm text-ink leading-relaxed">{service.businessValue}</p>
                         </div>
                       </div>
                     </div>
@@ -139,21 +137,21 @@ export const ServicesPage: React.FC = () => {
             );
           })}
 
-          <div className="border border-[#282828] bg-[#191919] p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="border border-hairline bg-surface p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="space-y-2">
-              <h2 className="text-2xl font-bold text-[#F5F3ED]">
+              <h2 className="text-2xl font-bold text-ink">
                 Not sure which engagement fits your current growth stage?
               </h2>
-              <p className="text-sm text-[#A4A4A4]">
+              <p className="text-sm text-muted">
                 Share your brand context and we will recommend the highest-leverage starting point.
               </p>
             </div>
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#F5C400] text-[#101010] text-sm font-semibold hover:bg-[#FFCF1A] transition-colors whitespace-nowrap shrink-0"
+              className="group inline-flex items-center gap-2 px-6 py-3.5 bg-gold text-obsidian text-sm font-semibold hover:bg-gold-hover transition-colors whitespace-nowrap shrink-0"
             >
               <span>Discuss Your Brand</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5" />
             </Link>
           </div>
         </div>

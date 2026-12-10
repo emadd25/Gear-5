@@ -21,16 +21,18 @@ export const DiscoveryCallButton: React.FC<DiscoveryCallButtonProps> = ({
   const bookingUrl = sanitizeExternalUrl(settings.calendlyUrl);
 
   const baseStyles =
-    'inline-flex items-center justify-center gap-2 font-semibold transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer';
+    'group inline-flex items-center justify-center gap-2 font-semibold transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer';
 
   const variantStyles = {
-    primary:
-      'bg-[#F5C400] text-[#101010] hover:bg-[#FFCF1A] px-6 py-3.5 text-sm min-h-[44px]',
+    primary: 'bg-gold text-obsidian hover:bg-gold-hover px-6 py-3.5 text-sm min-h-[44px]',
     outline:
-      'border border-[#F5C400] text-[#F5C400] hover:bg-[#F5C400] hover:text-[#101010] px-6 py-3.5 text-sm min-h-[44px]',
-    header:
-      'bg-[#F5C400] text-[#101010] hover:bg-[#FFCF1A] px-4 py-2.5 text-xs tracking-wide min-h-[40px]',
+      'border border-accent-border text-accent-text hover:bg-gold hover:text-obsidian hover:border-gold px-6 py-3.5 text-sm min-h-[44px]',
+    header: 'bg-gold text-obsidian hover:bg-gold-hover px-4 py-2.5 text-xs tracking-wide min-h-[40px]',
   }[variant];
+
+  const icon = (
+    <ArrowUpRight className="w-4 h-4 shrink-0 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+  );
 
   if (bookingUrl) {
     return (
@@ -42,7 +44,7 @@ export const DiscoveryCallButton: React.FC<DiscoveryCallButtonProps> = ({
         className={`${baseStyles} ${variantStyles} ${className}`}
       >
         <span>{label}</span>
-        <ArrowUpRight className="w-4 h-4 shrink-0" />
+        {icon}
       </a>
     );
   }
@@ -54,7 +56,7 @@ export const DiscoveryCallButton: React.FC<DiscoveryCallButtonProps> = ({
       className={`${baseStyles} ${variantStyles} ${className}`}
     >
       <span>{label}</span>
-      <ArrowUpRight className="w-4 h-4 shrink-0" />
+      {icon}
     </Link>
   );
 };

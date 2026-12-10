@@ -1,10 +1,12 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
 import { PublicLayout } from '../../components/layout/PublicLayout';
 import { DiscoveryCallButton } from '../../components/ui/DiscoveryCallButton';
 import { MediaFrame } from '../../components/ui/MediaFrame';
-import { Reveal } from '../../components/ui/Reveal';
+import { SpotlightCard } from '../../components/ui/MotionEffects';
+import { ThemeToggle } from '../../components/ui/ThemeToggle';
 import { useSiteData } from '../../context/SiteDataContext';
 import { usePageMeta } from '../../lib/seo';
 
@@ -33,49 +35,63 @@ export const WorkPage: React.FC = () => {
 
   return (
     <PublicLayout>
-      <section className="border-b border-[#242424] bg-[#101010] py-20 lg:py-24">
+      <section className="border-b border-subtle bg-canvas py-14 lg:py-20 transition-colors duration-300">
         <div className="max-w-7xl mx-auto px-6 space-y-6">
-          <p className="text-xs font-medium tracking-widest uppercase text-[#F5C400]">Work</p>
-          <h1 className="text-4xl lg:text-5xl font-bold tracking-tight text-[#F5F3ED] max-w-3xl">
-            Creative Architecture & Campaign Showcases
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-subtle pb-4">
+            <p className="text-xs font-medium tracking-widest uppercase text-accent-text">Work</p>
+            <ThemeToggle />
+          </div>
+          <h1 className="text-4xl lg:text-5xl font-bold tracking-tight text-ink max-w-3xl">
+            Creative Architecture &amp; Campaign Showcases
           </h1>
-          <p className="text-base lg:text-lg text-[#A4A4A4] max-w-2xl leading-relaxed">
+          <p className="text-base lg:text-lg text-muted max-w-2xl leading-relaxed">
             Explore published case work and clearly labelled demonstration concepts showing how Gear 5 translates beauty buyer research into high-performing ad systems.
           </p>
 
           {industries.length > 1 && (
             <div className="pt-4 flex flex-wrap gap-2" role="tablist" aria-label="Filter projects by industry">
-              {industries.map((ind) => (
-                <button
-                  key={ind}
-                  type="button"
-                  onClick={() => setSelectedIndustry(ind)}
-                  className={`px-4 py-2 text-xs font-medium border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                    selectedIndustry === ind
-                      ? 'bg-[#F5C400] text-[#101010] border-[#F5C400]'
-                      : 'bg-[#191919] text-[#F5F3ED] border-[#282828] hover:border-[#F5C400]'
-                  }`}
-                >
-                  {ind}
-                </button>
-              ))}
+              {industries.map((ind) => {
+                const active = selectedIndustry === ind;
+                return (
+                  <button
+                    key={ind}
+                    type="button"
+                    onClick={() => setSelectedIndustry(ind)}
+                    className={`relative px-4 py-2 text-xs font-medium border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      active
+                        ? 'text-obsidian border-gold font-semibold'
+                        : 'bg-surface text-ink border-hairline hover:border-accent-border'
+                    }`}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId="work-filter-active"
+                        transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                        className="absolute inset-0 bg-gold"
+                        aria-hidden="true"
+                      />
+                    )}
+                    <span className="relative z-10">{ind}</span>
+                  </button>
+                );
+              })}
             </div>
           )}
         </div>
       </section>
 
-      <section className="bg-[#101010] py-16 lg:py-20">
+      <section className="bg-canvas py-16 lg:py-20 transition-colors duration-300">
         <div className="max-w-7xl mx-auto px-6 space-y-16">
           {loading ? (
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {[0, 1, 2].map((n) => (
-                <div key={n} className="bg-[#191919] border border-[#282828] h-96 animate-pulse" />
+                <div key={n} className="bg-surface border border-hairline h-96 animate-pulse" />
               ))}
             </div>
           ) : filtered.length === 0 ? (
-            <div className="border border-[#282828] bg-[#191919] p-12 text-center space-y-4">
-              <h2 className="text-xl font-bold text-[#F5F3ED]">No published projects in this category yet.</h2>
-              <p className="text-sm text-[#A4A4A4]">
+            <div className="border border-hairline bg-surface p-12 text-center space-y-4">
+              <h2 className="text-xl font-bold text-ink">No published projects in this category yet.</h2>
+              <p className="text-sm text-muted">
                 Select another category or reach out to review relevant campaign samples on a discovery call.
               </p>
               <div className="pt-2">
@@ -83,43 +99,51 @@ export const WorkPage: React.FC = () => {
               </div>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {filtered.map((project, idx) => (
-                <Reveal key={project.id} delay={idx * 0.04}>
-                  <Link
-                    to={`/work/${project.id}`}
-                    className="group flex flex-col h-full bg-[#191919] border border-[#282828] hover:border-[#F5C400]/70 transition-colors"
+            <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              <AnimatePresence mode="popLayout">
+                {filtered.map((project) => (
+                  <motion.div
+                    key={project.id}
+                    layout
+                    initial={{ opacity: 0, scale: 0.97 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.97 }}
+                    transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
                   >
-                    <MediaFrame
-                      src={project.featuredImage}
-                      alt={`${project.title} — ${project.brandName}`}
-                      title={project.title}
-                      className="aspect-[4/3] border-b border-[#282828]"
-                      imgClassName="group-hover:scale-[1.02] transition-transform duration-300"
-                    />
-                    <div className="p-7 flex-1 flex flex-col justify-between space-y-5">
-                      <div className="space-y-3">
-                        <div className="flex items-center gap-2 text-xs text-[#A4A4A4]">
-                          <span className="text-[#F5C400]">{project.industry}</span>
-                          <span aria-hidden="true">·</span>
-                          <span>
-                            {project.isDemonstration ? 'Demonstration Concept' : project.brandName}
-                          </span>
+                    <SpotlightCard className="h-full bg-surface-elevated dark:bg-surface border border-hairline hover:border-accent-border/75 transition-colors">
+                      <Link to={`/work/${project.id}`} className="group flex flex-col h-full relative z-10">
+                        <MediaFrame
+                          src={project.featuredImage}
+                          alt={`${project.title} — ${project.brandName}`}
+                          title={project.title}
+                          className="aspect-[4/3] border-b border-hairline"
+                          imgClassName="group-hover:scale-[1.03] transition-transform duration-500 ease-out"
+                        />
+                        <div className="p-7 flex-1 flex flex-col justify-between space-y-5">
+                          <div className="space-y-3">
+                            <div className="flex items-center gap-2 text-xs text-muted">
+                              <span className="text-accent-text font-medium">{project.industry}</span>
+                              <span aria-hidden="true">·</span>
+                              <span>
+                                {project.isDemonstration ? 'Demonstration Concept' : project.brandName}
+                              </span>
+                            </div>
+                            <h2 className="text-xl font-bold text-ink group-hover:text-accent-text transition-colors">
+                              {project.title}
+                            </h2>
+                            <p className="text-sm text-muted leading-relaxed">{project.summary}</p>
+                          </div>
+                          <div className="pt-4 border-t border-subtle flex items-center justify-between text-xs text-ink group-hover:text-accent-text transition-colors">
+                            <span className="truncate pr-3">{project.servicesProvided.join(' · ')}</span>
+                            <ArrowUpRight className="w-4 h-4 shrink-0 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                          </div>
                         </div>
-                        <h2 className="text-xl font-bold text-[#F5F3ED] group-hover:text-[#F5C400] transition-colors">
-                          {project.title}
-                        </h2>
-                        <p className="text-sm text-[#A4A4A4] leading-relaxed">{project.summary}</p>
-                      </div>
-                      <div className="pt-4 border-t border-[#262626] flex items-center justify-between text-xs text-[#F5F3ED] group-hover:text-[#F5C400]">
-                        <span className="truncate pr-3">{project.servicesProvided.join(' · ')}</span>
-                        <ArrowUpRight className="w-4 h-4 shrink-0" />
-                      </div>
-                    </div>
-                  </Link>
-                </Reveal>
-              ))}
-            </div>
+                      </Link>
+                    </SpotlightCard>
+                  </motion.div>
+                ))}
+              </AnimatePresence>
+            </motion.div>
           )}
         </div>
       </section>

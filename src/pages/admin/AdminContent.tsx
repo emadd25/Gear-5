@@ -72,6 +72,9 @@ export const AdminContent: React.FC = () => {
     }
   };
 
+  const fieldClass = 'w-full bg-canvas border border-hairline px-3 py-2.5 text-sm text-ink focus:border-accent-border focus:outline-none';
+  const serviceFieldClass = 'w-full bg-canvas border border-hairline px-3 py-2 text-sm text-ink focus:border-accent-border focus:outline-none';
+
   return (
     <AdminLayout title="Website Content Management">
       <div className="flex flex-wrap gap-2">
@@ -89,8 +92,8 @@ export const AdminContent: React.FC = () => {
             onClick={() => setActiveTab(t.id)}
             className={`px-4 py-2 text-xs font-medium border cursor-pointer ${
               activeTab === t.id
-                ? 'bg-[#F5C400] text-[#101010] border-[#F5C400]'
-                : 'bg-[#191919] text-[#A4A4A4] border-[#282828] hover:text-[#F5F3ED]'
+                ? 'bg-gold text-obsidian border-gold font-semibold'
+                : 'bg-surface text-muted border-hairline hover:text-ink'
             }`}
           >
             {t.label}
@@ -101,25 +104,25 @@ export const AdminContent: React.FC = () => {
       {activeTab !== 'services' ? (
         <form
           onSubmit={handleSaveSiteContent}
-          className="bg-[#191919] border border-[#282828] p-6 sm:p-8 space-y-6"
+          className="bg-surface border border-hairline p-6 sm:p-8 space-y-6"
         >
           {activeTab === 'homepage' && (
             <div className="space-y-5 text-xs">
-              <h2 className="text-lg font-bold text-[#F5F3ED] border-b border-[#282828] pb-3">
+              <h2 className="text-lg font-bold text-ink border-b border-hairline pb-3">
                 Homepage Hero, Positioning &amp; Conversion Copy
               </h2>
               <div className="space-y-1.5">
-                <label className="text-[#A4A4A4]">Hero Headline</label>
+                <label className="text-muted">Hero Headline</label>
                 <input
                   type="text"
                   required
                   value={contentForm.heroHeadline}
                   onChange={(e) => setContentForm((f) => ({ ...f, heroHeadline: e.target.value }))}
-                  className="w-full bg-[#101010] border border-[#282828] px-3 py-2.5 text-sm text-[#F5F3ED]"
+                  className={fieldClass}
                 />
               </div>
               <div className="space-y-1.5">
-                <label className="text-[#A4A4A4]">Hero Supporting Copy</label>
+                <label className="text-muted">Hero Supporting Copy</label>
                 <textarea
                   rows={3}
                   required
@@ -127,12 +130,12 @@ export const AdminContent: React.FC = () => {
                   onChange={(e) =>
                     setContentForm((f) => ({ ...f, heroSupportingCopy: e.target.value }))
                   }
-                  className="w-full bg-[#101010] border border-[#282828] px-3 py-2.5 text-sm text-[#F5F3ED]"
+                  className={fieldClass}
                 />
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label className="text-[#A4A4A4]">Hero Primary CTA Text</label>
+                  <label className="text-muted">Hero Primary CTA Text</label>
                   <input
                     type="text"
                     required
@@ -140,11 +143,11 @@ export const AdminContent: React.FC = () => {
                     onChange={(e) =>
                       setContentForm((f) => ({ ...f, heroPrimaryCta: e.target.value }))
                     }
-                    className="w-full bg-[#101010] border border-[#282828] px-3 py-2.5 text-sm text-[#F5F3ED]"
+                    className={fieldClass}
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <label className="text-[#A4A4A4]">Hero Secondary CTA Text</label>
+                  <label className="text-muted">Hero Secondary CTA Text</label>
                   <input
                     type="text"
                     required
@@ -152,73 +155,73 @@ export const AdminContent: React.FC = () => {
                     onChange={(e) =>
                       setContentForm((f) => ({ ...f, heroSecondaryCta: e.target.value }))
                     }
-                    className="w-full bg-[#101010] border border-[#282828] px-3 py-2.5 text-sm text-[#F5F3ED]"
+                    className={fieldClass}
                   />
                 </div>
               </div>
               <div className="space-y-1.5">
-                <label className="text-[#A4A4A4]">Positioning Headline</label>
+                <label className="text-muted">Positioning Headline</label>
                 <input
                   type="text"
                   value={contentForm.positioningHeadline}
                   onChange={(e) =>
                     setContentForm((f) => ({ ...f, positioningHeadline: e.target.value }))
                   }
-                  className="w-full bg-[#101010] border border-[#282828] px-3 py-2.5 text-sm text-[#F5F3ED]"
+                  className={fieldClass}
                 />
               </div>
               <div className="space-y-1.5">
-                <label className="text-[#A4A4A4]">Positioning Copy</label>
+                <label className="text-muted">Positioning Copy</label>
                 <textarea
                   rows={4}
                   value={contentForm.positioningCopy}
                   onChange={(e) =>
                     setContentForm((f) => ({ ...f, positioningCopy: e.target.value }))
                   }
-                  className="w-full bg-[#101010] border border-[#282828] px-3 py-2.5 text-sm text-[#F5F3ED]"
+                  className={fieldClass}
                 />
               </div>
               <div className="space-y-1.5">
-                <label className="text-[#A4A4A4]">Why Gear 5 Headline</label>
+                <label className="text-muted">Why Gear 5 Headline</label>
                 <input
                   type="text"
                   value={contentForm.whyHeadline}
                   onChange={(e) => setContentForm((f) => ({ ...f, whyHeadline: e.target.value }))}
-                  className="w-full bg-[#101010] border border-[#282828] px-3 py-2.5 text-sm text-[#F5F3ED]"
+                  className={fieldClass}
                 />
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-[#282828]">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-hairline">
                 <div className="space-y-1.5">
-                  <label className="text-[#A4A4A4]">Final CTA Headline</label>
+                  <label className="text-muted">Final CTA Headline</label>
                   <input
                     type="text"
                     value={contentForm.finalCtaHeadline}
                     onChange={(e) =>
                       setContentForm((f) => ({ ...f, finalCtaHeadline: e.target.value }))
                     }
-                    className="w-full bg-[#101010] border border-[#282828] px-3 py-2.5 text-sm text-[#F5F3ED]"
+                    className={fieldClass}
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <label className="text-[#A4A4A4]">Final CTA Button Text</label>
+                  <label className="text-muted">Final CTA Button Text</label>
                   <input
                     type="text"
                     value={contentForm.finalCtaButton}
                     onChange={(e) =>
                       setContentForm((f) => ({ ...f, finalCtaButton: e.target.value }))
                     }
-                    className="w-full bg-[#101010] border border-[#282828] px-3 py-2.5 text-sm text-[#F5F3ED]"
+                    className={fieldClass}
                   />
                 </div>
                 <div className="space-y-1.5 sm:col-span-2">
-                  <label className="text-[#A4A4A4]">Final CTA Supporting Copy</label>
+                  <label className="text-muted">Final CTA Supporting Copy</label>
                   <textarea
                     rows={2}
                     value={contentForm.finalCtaCopy}
                     onChange={(e) =>
                       setContentForm((f) => ({ ...f, finalCtaCopy: e.target.value }))
                     }
-                    className="w-full bg-[#101010] border border-[#282828] px-3 py-2.5 text-sm text-[#F5F3ED]"
+                    className={fieldClass}
                   />
                 </div>
               </div>
@@ -227,54 +230,54 @@ export const AdminContent: React.FC = () => {
 
           {activeTab === 'about' && (
             <div className="space-y-5 text-xs">
-              <h2 className="text-lg font-bold text-[#F5F3ED] border-b border-[#282828] pb-3">
+              <h2 className="text-lg font-bold text-ink border-b border-hairline pb-3">
                 About Page Editorial Sections
               </h2>
               <div className="space-y-1.5">
-                <label className="text-[#A4A4A4]">Agency Philosophy</label>
+                <label className="text-muted">Agency Philosophy</label>
                 <textarea
                   rows={4}
                   value={contentForm.aboutPhilosophy}
                   onChange={(e) =>
                     setContentForm((f) => ({ ...f, aboutPhilosophy: e.target.value }))
                   }
-                  className="w-full bg-[#101010] border border-[#282828] px-3 py-2.5 text-sm text-[#F5F3ED]"
+                  className={fieldClass}
                 />
               </div>
               <div className="space-y-1.5">
-                <label className="text-[#A4A4A4]">Mission</label>
+                <label className="text-muted">Mission</label>
                 <textarea
                   rows={3}
                   value={contentForm.aboutMission}
                   onChange={(e) => setContentForm((f) => ({ ...f, aboutMission: e.target.value }))}
-                  className="w-full bg-[#101010] border border-[#282828] px-3 py-2.5 text-sm text-[#F5F3ED]"
+                  className={fieldClass}
                 />
               </div>
               <div className="space-y-1.5">
-                <label className="text-[#A4A4A4]">Approach</label>
+                <label className="text-muted">Approach</label>
                 <textarea
                   rows={4}
                   value={contentForm.aboutApproach}
                   onChange={(e) => setContentForm((f) => ({ ...f, aboutApproach: e.target.value }))}
-                  className="w-full bg-[#101010] border border-[#282828] px-3 py-2.5 text-sm text-[#F5F3ED]"
+                  className={fieldClass}
                 />
               </div>
               <div className="space-y-1.5">
-                <label className="text-[#A4A4A4]">Team Information</label>
+                <label className="text-muted">Team Information</label>
                 <textarea
                   rows={3}
                   value={contentForm.aboutTeam}
                   onChange={(e) => setContentForm((f) => ({ ...f, aboutTeam: e.target.value }))}
-                  className="w-full bg-[#101010] border border-[#282828] px-3 py-2.5 text-sm text-[#F5F3ED]"
+                  className={fieldClass}
                 />
               </div>
               <div className="space-y-1.5">
-                <label className="text-[#A4A4A4]">Brand Values (One value per line, format: Title — Description)</label>
+                <label className="text-muted">Brand Values (One value per line, format: Title — Description)</label>
                 <textarea
                   rows={4}
                   value={contentForm.aboutValues}
                   onChange={(e) => setContentForm((f) => ({ ...f, aboutValues: e.target.value }))}
-                  className="w-full bg-[#101010] border border-[#282828] px-3 py-2.5 text-sm text-[#F5F3ED]"
+                  className={fieldClass}
                 />
               </div>
             </div>
@@ -282,37 +285,37 @@ export const AdminContent: React.FC = () => {
 
           {activeTab === 'footer' && (
             <div className="space-y-5 text-xs">
-              <h2 className="text-lg font-bold text-[#F5F3ED] border-b border-[#282828] pb-3">
+              <h2 className="text-lg font-bold text-ink border-b border-hairline pb-3">
                 Footer Content
               </h2>
               <div className="space-y-1.5">
-                <label className="text-[#A4A4A4]">Footer Tagline</label>
+                <label className="text-muted">Footer Tagline</label>
                 <textarea
                   rows={3}
                   value={contentForm.footerTagline}
                   onChange={(e) => setContentForm((f) => ({ ...f, footerTagline: e.target.value }))}
-                  className="w-full bg-[#101010] border border-[#282828] px-3 py-2.5 text-sm text-[#F5F3ED]"
+                  className={fieldClass}
                 />
               </div>
               <div className="space-y-1.5">
-                <label className="text-[#A4A4A4]">Copyright Notice</label>
+                <label className="text-muted">Copyright Notice</label>
                 <input
                   type="text"
                   value={contentForm.footerCopyright}
                   onChange={(e) =>
                     setContentForm((f) => ({ ...f, footerCopyright: e.target.value }))
                   }
-                  className="w-full bg-[#101010] border border-[#282828] px-3 py-2.5 text-sm text-[#F5F3ED]"
+                  className={fieldClass}
                 />
               </div>
             </div>
           )}
 
-          <div className="pt-4 border-t border-[#282828] flex justify-end">
+          <div className="pt-4 border-t border-hairline flex justify-end">
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#F5C400] text-[#101010] text-xs font-semibold hover:bg-[#FFCF1A] disabled:opacity-50 cursor-pointer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 bg-gold text-obsidian text-xs font-semibold hover:bg-gold-hover disabled:opacity-50 cursor-pointer"
             >
               <Save className="w-3.5 h-3.5" />
               <span>{saving ? 'Saving...' : 'Publish Content Changes'}</span>
@@ -322,13 +325,13 @@ export const AdminContent: React.FC = () => {
       ) : (
         <div className="space-y-6">
           {servicesList.map((svc, idx) => (
-            <div key={svc.id} className="bg-[#191919] border border-[#282828] p-6 space-y-4 text-xs">
-              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#282828] pb-3">
-                <h2 className="text-base font-bold text-[#F5F3ED]">
+            <div key={svc.id} className="bg-surface border border-hairline p-6 space-y-4 text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-hairline pb-3">
+                <h2 className="text-base font-bold text-ink">
                   {svc.number}. {svc.title}
                 </h2>
                 <div className="flex items-center gap-4">
-                  <label className="flex items-center gap-2 text-xs text-[#F5F3ED] cursor-pointer">
+                  <label className="flex items-center gap-2 text-xs text-ink cursor-pointer">
                     <input
                       type="checkbox"
                       checked={svc.published}
@@ -341,7 +344,7 @@ export const AdminContent: React.FC = () => {
                     type="button"
                     disabled={saving}
                     onClick={() => void handleSaveService(svc)}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#F5C400] text-[#101010] font-semibold hover:bg-[#FFCF1A] cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 bg-gold text-obsidian font-semibold hover:bg-gold-hover cursor-pointer"
                   >
                     <Save className="w-3.5 h-3.5" />
                     <span>Save Service</span>
@@ -351,43 +354,43 @@ export const AdminContent: React.FC = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label className="text-[#A4A4A4]">Service Title</label>
+                  <label className="text-muted">Service Title</label>
                   <input
                     type="text"
                     value={svc.title}
                     onChange={(e) => updateServiceField(idx, { title: e.target.value })}
-                    className="w-full bg-[#101010] border border-[#282828] px-3 py-2 text-sm text-[#F5F3ED]"
+                    className={serviceFieldClass}
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <label className="text-[#A4A4A4]">CTA Button Text</label>
+                  <label className="text-muted">CTA Button Text</label>
                   <input
                     type="text"
                     value={svc.ctaText}
                     onChange={(e) => updateServiceField(idx, { ctaText: e.target.value })}
-                    className="w-full bg-[#101010] border border-[#282828] px-3 py-2 text-sm text-[#F5F3ED]"
+                    className={serviceFieldClass}
                   />
                 </div>
                 <div className="space-y-1.5 sm:col-span-2">
-                  <label className="text-[#A4A4A4]">Homepage Short Description</label>
+                  <label className="text-muted">Homepage Short Description</label>
                   <textarea
                     rows={2}
                     value={svc.shortDescription}
                     onChange={(e) => updateServiceField(idx, { shortDescription: e.target.value })}
-                    className="w-full bg-[#101010] border border-[#282828] px-3 py-2 text-sm text-[#F5F3ED]"
+                    className={serviceFieldClass}
                   />
                 </div>
                 <div className="space-y-1.5 sm:col-span-2">
-                  <label className="text-[#A4A4A4]">Full Description</label>
+                  <label className="text-muted">Full Description</label>
                   <textarea
                     rows={3}
                     value={svc.fullDescription}
                     onChange={(e) => updateServiceField(idx, { fullDescription: e.target.value })}
-                    className="w-full bg-[#101010] border border-[#282828] px-3 py-2 text-sm text-[#F5F3ED]"
+                    className={serviceFieldClass}
                   />
                 </div>
                 <div className="space-y-1.5 sm:col-span-2">
-                  <label className="text-[#A4A4A4]">Included Items (One per line)</label>
+                  <label className="text-muted">Included Items (One per line)</label>
                   <textarea
                     rows={4}
                     value={svc.includedItems.join('\n')}
@@ -396,25 +399,25 @@ export const AdminContent: React.FC = () => {
                         includedItems: e.target.value.split('\n').map((s) => s.trim()),
                       })
                     }
-                    className="w-full bg-[#101010] border border-[#282828] px-3 py-2 text-sm text-[#F5F3ED]"
+                    className={serviceFieldClass}
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <label className="text-[#A4A4A4]">Who It Is Suitable For</label>
+                  <label className="text-muted">Who It Is Suitable For</label>
                   <textarea
                     rows={2}
                     value={svc.suitableFor}
                     onChange={(e) => updateServiceField(idx, { suitableFor: e.target.value })}
-                    className="w-full bg-[#101010] border border-[#282828] px-3 py-2 text-sm text-[#F5F3ED]"
+                    className={serviceFieldClass}
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <label className="text-[#A4A4A4]">Business Value</label>
+                  <label className="text-muted">Business Value</label>
                   <textarea
                     rows={2}
                     value={svc.businessValue}
                     onChange={(e) => updateServiceField(idx, { businessValue: e.target.value })}
-                    className="w-full bg-[#101010] border border-[#282828] px-3 py-2 text-sm text-[#F5F3ED]"
+                    className={serviceFieldClass}
                   />
                 </div>
               </div>

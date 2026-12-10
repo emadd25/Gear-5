@@ -15,6 +15,7 @@ import {
   X,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
+import { ThemeToggle } from '../ui/ThemeToggle';
 
 const ADMIN_NAV = [
   { to: '/admin', label: 'Overview', icon: LayoutDashboard, end: true },
@@ -41,15 +42,15 @@ export const AdminLayout: React.FC<{
   );
 
   const sidebarContent = (
-    <div className="flex flex-col h-full bg-[#141414] border-r border-[#262626]">
-      <div className="h-16 px-6 flex items-center justify-between border-b border-[#262626]">
-        <Link to="/admin" className="text-base font-extrabold tracking-tight text-[#F5F3ED]">
-          GEAR 5 <span className="text-[#F5C400] font-mono text-xs ml-1">ADMIN</span>
+    <div className="flex flex-col h-full bg-sidebar border-r border-subtle transition-colors duration-300">
+      <div className="h-16 px-6 flex items-center justify-between border-b border-subtle">
+        <Link to="/admin" className="text-base font-extrabold tracking-tight text-ink">
+          GEAR 5 <span className="text-accent-text font-mono text-xs ml-1">ADMIN</span>
         </Link>
         <button
           type="button"
           onClick={() => setSidebarOpen(false)}
-          className="lg:hidden text-[#A4A4A4] hover:text-[#F5F3ED]"
+          className="lg:hidden text-muted hover:text-ink cursor-pointer"
           aria-label="Close navigation"
         >
           <X className="w-5 h-5" />
@@ -68,8 +69,8 @@ export const AdminLayout: React.FC<{
               className={({ isActive }) =>
                 `flex items-center gap-3 px-3.5 py-2.5 text-sm font-medium transition-colors whitespace-nowrap ${
                   isActive
-                    ? 'bg-[#F5C400] text-[#101010] font-semibold'
-                    : 'text-[#A4A4A4] hover:bg-[#1E1E1E] hover:text-[#F5F3ED]'
+                    ? 'bg-gold text-obsidian font-semibold'
+                    : 'text-muted hover:bg-hover-row hover:text-ink'
                 }`
               }
             >
@@ -80,17 +81,21 @@ export const AdminLayout: React.FC<{
         })}
       </nav>
 
-      <div className="p-4 border-t border-[#262626] space-y-3">
+      <div className="p-4 border-t border-subtle space-y-3">
+        <div className="flex items-center justify-between px-2">
+          <span className="text-xs text-muted">Theme</span>
+          <ThemeToggle compact />
+        </div>
         <div className="px-2 space-y-0.5">
-          <p className="text-xs font-semibold text-[#F5F3ED] truncate">
+          <p className="text-xs font-semibold text-ink truncate">
             {adminProfile?.name || user?.displayName || 'Administrator'}
           </p>
-          <p className="text-xs text-[#A4A4A4] truncate">{user?.email}</p>
+          <p className="text-xs text-muted truncate">{user?.email}</p>
         </div>
         <div className="flex items-center gap-2">
           <Link
             to="/"
-            className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 border border-[#282828] text-xs text-[#F5F3ED] hover:border-[#F5C400] transition-colors whitespace-nowrap"
+            className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 border border-hairline text-xs text-ink hover:border-accent-border transition-colors whitespace-nowrap"
           >
             <ExternalLink className="w-3.5 h-3.5" />
             <span>Public Site</span>
@@ -98,7 +103,7 @@ export const AdminLayout: React.FC<{
           <button
             type="button"
             onClick={() => void signOutUser()}
-            className="inline-flex items-center justify-center gap-1.5 px-3 py-2 border border-[#282828] text-xs text-[#A4A4A4] hover:text-red-400 hover:border-red-500/40 transition-colors cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center justify-center gap-1.5 px-3 py-2 border border-hairline text-xs text-muted hover:text-red-600 dark:hover:text-red-400 hover:border-red-500/40 transition-colors cursor-pointer whitespace-nowrap"
             aria-label="Sign out"
           >
             <LogOut className="w-3.5 h-3.5" />
@@ -110,7 +115,7 @@ export const AdminLayout: React.FC<{
   );
 
   return (
-    <div className="min-h-screen bg-[#101010] text-[#F5F3ED] flex">
+    <div className="min-h-screen bg-canvas text-ink flex transition-colors duration-300">
       {/* Desktop Fixed Sidebar */}
       <aside className="hidden lg:block w-64 shrink-0 sticky top-0 h-screen">{sidebarContent}</aside>
 
@@ -128,20 +133,20 @@ export const AdminLayout: React.FC<{
 
       {/* Main Content */}
       <div className="flex-1 min-w-0 flex flex-col">
-        <header className="sticky top-0 z-30 h-16 bg-[#101010]/95 backdrop-blur-md border-b border-[#262626] px-6 flex items-center justify-between gap-4">
+        <header className="sticky top-0 z-30 h-16 bg-canvas/95 backdrop-blur-md border-b border-subtle px-6 flex items-center justify-between gap-4 transition-colors duration-300">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
-              className="lg:hidden inline-flex items-center justify-center w-10 h-10 border border-[#282828] text-[#F5F3ED]"
+              className="lg:hidden inline-flex items-center justify-center w-10 h-10 border border-hairline text-ink cursor-pointer"
               aria-label="Open navigation"
             >
               <Menu className="w-5 h-5" />
             </button>
             <div className="flex items-center gap-2 text-sm truncate">
-              <span className="text-[#A4A4A4] hidden sm:inline">Gear 5</span>
-              <span className="text-[#A4A4A4] hidden sm:inline">/</span>
-              <h1 className="font-bold text-[#F5F3ED] truncate">
+              <span className="text-muted hidden sm:inline">Gear 5</span>
+              <span className="text-muted hidden sm:inline">/</span>
+              <h1 className="font-bold text-ink truncate">
                 {title || currentNav?.label || 'Dashboard'}
               </h1>
             </div>

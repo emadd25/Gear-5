@@ -143,6 +143,8 @@ export const AdminLeads: React.FC = () => {
     }
   };
 
+  const fieldClass = 'w-full bg-canvas border border-hairline px-3 py-2 text-sm text-ink focus:border-accent-border focus:outline-none';
+
   return (
     <AdminLayout title="Leads CRM">
       {/* Filter & Search Bar */}
@@ -155,8 +157,8 @@ export const AdminLeads: React.FC = () => {
               onClick={() => setStatusFilter(status)}
               className={`px-3 py-1.5 text-xs font-medium border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 statusFilter === status
-                  ? 'bg-[#F5C400] text-[#101010] border-[#F5C400]'
-                  : 'bg-[#191919] text-[#A4A4A4] border-[#282828] hover:text-[#F5F3ED]'
+                  ? 'bg-gold text-obsidian border-gold font-semibold'
+                  : 'bg-surface text-muted border-hairline hover:text-ink'
               }`}
             >
               {status}
@@ -165,29 +167,29 @@ export const AdminLeads: React.FC = () => {
         </div>
 
         <div className="relative w-full lg:w-72">
-          <Search className="w-4 h-4 text-[#A4A4A4] absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-muted absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search brand, contact, email..."
-            className="w-full bg-[#191919] border border-[#282828] pl-9 pr-3 py-2 text-xs text-[#F5F3ED] placeholder-[#666] focus:border-[#F5C400] focus:outline-none"
+            className="w-full bg-surface border border-hairline pl-9 pr-3 py-2 text-xs text-ink placeholder:text-placeholder focus:border-accent-border focus:outline-none"
           />
         </div>
       </div>
 
       {/* Leads Table */}
-      <div className="bg-[#191919] border border-[#282828]">
+      <div className="bg-surface border border-hairline">
         {loading ? (
           <div className="p-6 space-y-3">
             {[0, 1, 2, 3].map((n) => (
-              <div key={n} className="h-10 bg-[#101010] animate-pulse" />
+              <div key={n} className="h-10 bg-canvas animate-pulse" />
             ))}
           </div>
         ) : filtered.length === 0 ? (
           <div className="p-12 text-center space-y-2">
-            <p className="text-sm font-medium text-[#F5F3ED]">No matching leads found.</p>
-            <p className="text-xs text-[#A4A4A4]">
+            <p className="text-sm font-medium text-ink">No matching leads found.</p>
+            <p className="text-xs text-muted">
               Incoming enquiries submitted via the public Contact form will appear here automatically.
             </p>
           </div>
@@ -195,7 +197,7 @@ export const AdminLeads: React.FC = () => {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-[#282828] text-[#A4A4A4]">
+                <tr className="border-b border-hairline text-muted">
                   <th className="py-3 px-4 font-medium">Brand</th>
                   <th className="py-3 px-4 font-medium">Contact</th>
                   <th className="py-3 px-4 font-medium">Service</th>
@@ -206,33 +208,33 @@ export const AdminLeads: React.FC = () => {
                   <th className="py-3 px-4 font-medium text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#262626]">
+              <tbody className="divide-y divide-subtle">
                 {filtered.map((lead) => (
-                  <tr key={lead.id} className="hover:bg-[#202020]">
-                    <td className="py-3 px-4 font-semibold text-[#F5F3ED]">{lead.brand}</td>
-                    <td className="py-3 px-4 text-[#A4A4A4]">
+                  <tr key={lead.id} className="hover:bg-hover-row">
+                    <td className="py-3 px-4 font-semibold text-ink">{lead.brand}</td>
+                    <td className="py-3 px-4 text-muted">
                       <div>{lead.name}</div>
                       <div className="text-[11px]">{lead.email}</div>
                     </td>
-                    <td className="py-3 px-4 text-[#F5F3ED]">{lead.requestedService}</td>
-                    <td className="py-3 px-4 text-[#A4A4A4]">{lead.adSpend || '—'}</td>
+                    <td className="py-3 px-4 text-ink">{lead.requestedService}</td>
+                    <td className="py-3 px-4 text-muted">{lead.adSpend || '—'}</td>
                     <td className="py-3 px-4">
                       <span
                         className={
                           lead.status === 'Won'
-                            ? 'text-emerald-400 font-medium'
+                            ? 'text-emerald-700 dark:text-emerald-400 font-medium'
                             : lead.status === 'Lost'
-                              ? 'text-red-400'
-                              : 'text-[#F5C400] font-medium'
+                              ? 'text-red-600 dark:text-red-400'
+                              : 'text-accent-text font-medium'
                         }
                       >
                         {lead.status}
                       </span>
                     </td>
-                    <td className="py-3 px-4 text-[#A4A4A4]">
+                    <td className="py-3 px-4 text-muted">
                       {lead.discoveryCallBooked ? 'Yes' : 'No'}
                     </td>
-                    <td className="py-3 px-4 text-right font-mono tabular-nums text-[#A4A4A4]">
+                    <td className="py-3 px-4 text-right font-mono tabular-nums text-muted">
                       {formatTimestamp(lead.createdAt)}
                     </td>
                     <td className="py-3 px-4 text-right">
@@ -240,14 +242,14 @@ export const AdminLeads: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => openLead(lead)}
-                          className="px-2.5 py-1 border border-[#282828] text-[#F5F3ED] hover:border-[#F5C400] hover:text-[#F5C400] cursor-pointer"
+                          className="px-2.5 py-1 border border-hairline text-ink hover:border-accent-border hover:text-accent-text cursor-pointer"
                         >
                           Manage
                         </button>
                         <button
                           type="button"
                           onClick={() => setDeleteTarget(lead)}
-                          className="p-1.5 text-[#A4A4A4] hover:text-red-400 cursor-pointer"
+                          className="p-1.5 text-muted hover:text-red-600 dark:hover:text-red-400 cursor-pointer"
                           aria-label={`Delete ${lead.brand}`}
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -265,25 +267,25 @@ export const AdminLeads: React.FC = () => {
       {/* Lead Inspector / Edit Modal */}
       {selectedLead && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-xs p-4"
           role="dialog"
           aria-modal="true"
         >
           <form
             onSubmit={handleSave}
-            className="w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-[#191919] border border-[#282828] p-6 sm:p-8 space-y-6"
+            className="w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-surface border border-hairline p-6 sm:p-8 space-y-6"
           >
-            <div className="flex items-start justify-between gap-4 border-b border-[#282828] pb-4">
+            <div className="flex items-start justify-between gap-4 border-b border-hairline pb-4">
               <div>
-                <p className="text-xs text-[#F5C400]">Lead Record</p>
-                <h2 className="text-xl font-bold text-[#F5F3ED]">{selectedLead.brand}</h2>
+                <p className="text-xs text-accent-text">Lead Record</p>
+                <h2 className="text-xl font-bold text-ink">{selectedLead.brand}</h2>
               </div>
               <div className="flex items-center gap-2">
                 <button
                   type="button"
                   onClick={() => void handleConvertToClient()}
                   disabled={saving}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-[#F5C400] text-[#F5C400] text-xs font-medium hover:bg-[#F5C400] hover:text-[#101010] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-accent-border text-accent-text text-xs font-medium hover:bg-gold hover:text-obsidian transition-colors cursor-pointer"
                 >
                   <UserPlus className="w-3.5 h-3.5" />
                   <span>Convert to Client</span>
@@ -291,7 +293,7 @@ export const AdminLeads: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setSelectedLead(null)}
-                  className="px-3 py-1.5 border border-[#282828] text-xs text-[#A4A4A4] hover:text-[#F5F3ED] cursor-pointer"
+                  className="px-3 py-1.5 border border-hairline text-xs text-muted hover:text-ink cursor-pointer"
                 >
                   Close
                 </button>
@@ -300,44 +302,44 @@ export const AdminLeads: React.FC = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
               <div className="space-y-1.5">
-                <label className="text-[#A4A4A4]">Contact Name</label>
+                <label className="text-muted">Contact Name</label>
                 <input
                   type="text"
                   required
                   value={editForm.name || ''}
                   onChange={(e) => setEditForm((f) => ({ ...f, name: e.target.value }))}
-                  className="w-full bg-[#101010] border border-[#282828] px-3 py-2 text-sm text-[#F5F3ED]"
+                  className={fieldClass}
                 />
               </div>
               <div className="space-y-1.5">
-                <label className="text-[#A4A4A4]">Work Email</label>
+                <label className="text-muted">Work Email</label>
                 <input
                   type="email"
                   required
                   value={editForm.email || ''}
                   onChange={(e) => setEditForm((f) => ({ ...f, email: e.target.value }))}
-                  className="w-full bg-[#101010] border border-[#282828] px-3 py-2 text-sm text-[#F5F3ED]"
+                  className={fieldClass}
                 />
               </div>
               <div className="space-y-1.5">
-                <label className="text-[#A4A4A4]">Brand</label>
+                <label className="text-muted">Brand</label>
                 <input
                   type="text"
                   required
                   value={editForm.brand || ''}
                   onChange={(e) => setEditForm((f) => ({ ...f, brand: e.target.value }))}
-                  className="w-full bg-[#101010] border border-[#282828] px-3 py-2 text-sm text-[#F5F3ED]"
+                  className={fieldClass}
                 />
               </div>
               <div className="space-y-1.5">
-                <label className="text-[#A4A4A4] flex items-center justify-between">
+                <label className="text-muted flex items-center justify-between">
                   <span>Website</span>
                   {sanitizeExternalUrl(editForm.website) && (
                     <a
                       href={sanitizeExternalUrl(editForm.website)!}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[#F5C400] inline-flex items-center gap-1"
+                      className="text-accent-text inline-flex items-center gap-1"
                     >
                       <span>Visit</span>
                       <ExternalLink className="w-3 h-3" />
@@ -349,17 +351,17 @@ export const AdminLeads: React.FC = () => {
                   required
                   value={editForm.website || ''}
                   onChange={(e) => setEditForm((f) => ({ ...f, website: e.target.value }))}
-                  className="w-full bg-[#101010] border border-[#282828] px-3 py-2 text-sm text-[#F5F3ED]"
+                  className={fieldClass}
                 />
               </div>
               <div className="space-y-1.5">
-                <label className="text-[#A4A4A4]">Lead Status</label>
+                <label className="text-muted">Lead Status</label>
                 <select
                   value={editForm.status || 'New'}
                   onChange={(e) =>
                     setEditForm((f) => ({ ...f, status: e.target.value as LeadStatus }))
                   }
-                  className="w-full bg-[#101010] border border-[#282828] px-3 py-2 text-sm text-[#F5F3ED]"
+                  className={fieldClass}
                 >
                   {LEAD_STATUSES.map((st) => (
                     <option key={st} value={st}>
@@ -369,37 +371,37 @@ export const AdminLeads: React.FC = () => {
                 </select>
               </div>
               <div className="space-y-1.5">
-                <label className="text-[#A4A4A4]">Follow-Up Date</label>
+                <label className="text-muted">Follow-Up Date</label>
                 <input
                   type="date"
                   value={editForm.followUpDate || ''}
                   onChange={(e) => setEditForm((f) => ({ ...f, followUpDate: e.target.value }))}
-                  className="w-full bg-[#101010] border border-[#282828] px-3 py-2 text-sm text-[#F5F3ED]"
+                  className={fieldClass}
                 />
               </div>
               <div className="space-y-1.5">
-                <label className="text-[#A4A4A4]">Requested Service</label>
+                <label className="text-muted">Requested Service</label>
                 <input
                   type="text"
                   value={editForm.requestedService || ''}
                   onChange={(e) =>
                     setEditForm((f) => ({ ...f, requestedService: e.target.value }))
                   }
-                  className="w-full bg-[#101010] border border-[#282828] px-3 py-2 text-sm text-[#F5F3ED]"
+                  className={fieldClass}
                 />
               </div>
               <div className="space-y-1.5">
-                <label className="text-[#A4A4A4]">Ad Spend</label>
+                <label className="text-muted">Ad Spend</label>
                 <input
                   type="text"
                   value={editForm.adSpend || ''}
                   onChange={(e) => setEditForm((f) => ({ ...f, adSpend: e.target.value }))}
-                  className="w-full bg-[#101010] border border-[#282828] px-3 py-2 text-sm text-[#F5F3ED]"
+                  className={fieldClass}
                 />
               </div>
             </div>
 
-            <label className="flex items-center gap-2.5 text-sm text-[#F5F3ED] cursor-pointer">
+            <label className="flex items-center gap-2.5 text-sm text-ink cursor-pointer">
               <input
                 type="checkbox"
                 checked={Boolean(editForm.discoveryCallBooked)}
@@ -412,38 +414,38 @@ export const AdminLeads: React.FC = () => {
             </label>
 
             <div className="space-y-1.5 text-xs">
-              <label className="text-[#A4A4A4]">Enquiry Message</label>
+              <label className="text-muted">Enquiry Message</label>
               <textarea
                 rows={3}
                 value={editForm.message || ''}
                 onChange={(e) => setEditForm((f) => ({ ...f, message: e.target.value }))}
-                className="w-full bg-[#101010] border border-[#282828] px-3 py-2 text-sm text-[#F5F3ED]"
+                className={fieldClass}
               />
             </div>
 
             <div className="space-y-1.5 text-xs">
-              <label className="text-[#A4A4A4]">Internal Notes</label>
+              <label className="text-muted">Internal Notes</label>
               <textarea
                 rows={4}
                 value={editForm.internalNotes || ''}
                 onChange={(e) => setEditForm((f) => ({ ...f, internalNotes: e.target.value }))}
                 placeholder="Strategy observations, call notes, objections..."
-                className="w-full bg-[#101010] border border-[#282828] px-3 py-2 text-sm text-[#F5F3ED]"
+                className={fieldClass}
               />
             </div>
 
-            <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#282828]">
+            <div className="flex items-center justify-end gap-3 pt-4 border-t border-hairline">
               <button
                 type="button"
                 onClick={() => setSelectedLead(null)}
-                className="px-4 py-2 border border-[#282828] text-xs text-[#F5F3ED] cursor-pointer"
+                className="px-4 py-2 border border-hairline text-xs text-ink cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={saving}
-                className="px-5 py-2 bg-[#F5C400] text-[#101010] text-xs font-semibold hover:bg-[#FFCF1A] disabled:opacity-50 cursor-pointer"
+                className="px-5 py-2 bg-gold text-obsidian text-xs font-semibold hover:bg-gold-hover disabled:opacity-50 cursor-pointer"
               >
                 {saving ? 'Saving...' : 'Save Changes'}
               </button>
